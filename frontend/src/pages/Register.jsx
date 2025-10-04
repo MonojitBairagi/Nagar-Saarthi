@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import logo from "../assets/gm-with-title.png";
+import logo from "../assets/logo.png";
 import { Link, Navigate } from 'react-router-dom';
 import logo_with_title from "../assets/logo-with-title.png";
 import { useDispatch, useSelector } from "react-redux";

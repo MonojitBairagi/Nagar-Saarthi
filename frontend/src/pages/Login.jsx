@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Navigate, Link } from "react-router-dom";
 import { toast } from "react-toastify";
-import logo from "../assets/gm-with-title.png";
+import logo from "../assets/logo.png";
 import logo_with_title from "../assets/logo-with-title.png";
 import { useDispatch, useSelector } from "react-redux";
 import { login, resetAuthSlice } from "../store/slices/authSlice";
@@ -40,7 +40,9 @@ const Login = () => {
       <div className="w-full md:w-1/2 bg-[#001F3F] flex items-center justify-center p-6">
         <div className="w-full max-w-md bg-white p-10 rounded-2xl shadow-lg">
           <div className="flex flex-col items-center mb-8">
+
             <img src={logo} alt="logo" className="h-[250px] w-[250px]" />
+
             <h2 className="text-2xl font-bold text-[#001F3F]">Welcome Back</h2>
             <p className="text-sm text-gray-500">Login to your account</p>
           </div>
