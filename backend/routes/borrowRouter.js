@@ -18,7 +18,7 @@ const router = express.Router();
 
 router.post("/record-borrow-ticket/:ticketId",isAuthenticated,isAuthorized("Admin"),recordBorrowedTicket);
 
-router.get("/borrowed-tickets-by-users",isAuthenticated,isAuthorized("Admin"),getBorrowedTicketsForAdmin)
+router.get("/borrowed-tickets-by-users",isAuthenticated,isAuthorized("Admin", "User"),getBorrowedTicketsForAdmin)
 
 router.get("/my-borrowed-tickets",isAuthenticated,borrowedTickets);
 

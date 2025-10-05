@@ -21,7 +21,7 @@ const ticketSlice = createSlice({
         },
         fetchTicketsSuccess(state, action) {
             state.loading = false;
-            state.books = action.payload;
+            state.tickets = action.payload;
         },
         fetchTicketsFailed(state, action) {
             state.loading = false;

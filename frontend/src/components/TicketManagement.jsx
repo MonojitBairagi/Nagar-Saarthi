@@ -47,7 +47,7 @@ const TicketManagement = () => {
       dispatch(fetchAllTickets());
       dispatch(fetchAllBorrowedTickets());
       dispatch(resetBorrowSlice());
-      dispatch(resetBookSlice());
+      dispatch(resetTicketSlice());
     }
     if (error || borrowSliceError) {
       toast.error(error || borrowSliceError);
@@ -62,7 +62,7 @@ const TicketManagement = () => {
   };
 
   const searchedTickets = tickets.filter(ticket =>
-    ticket.title.toLowerCase().includes(searchedKeyword)
+    ticket.issue.toLowerCase().includes(searchedKeyword)
   );
 
   return <>
@@ -113,8 +113,8 @@ const TicketManagement = () => {
           } hover:bg-[#f0f8ff]`}
         >
           <td className="px-4 py-2">{index + 1}</td>
-          <td className="px-4 py-2">{ticket.title}</td>
-          <td className="px-4 py-2">{ticket.author}</td>
+          <td className="px-4 py-2">{ticket.issue}</td>
+          <td className="px-4 py-2">{ticket.location}</td>
           <td className="px-4 py-2">{ticket.addedDate}</td>
           <td className="px-4 py-2">
             {ticket.ticketImage ? (

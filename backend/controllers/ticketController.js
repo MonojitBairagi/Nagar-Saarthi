@@ -38,7 +38,7 @@ export const addTicket = catchAsyncErrors(async (req, res, next) => {
     return next(new ErrorHandler("All fields are required", 400));
   }
 
-  let bookData = { 
+  let ticketData = { 
     issue, 
     location, 
     description, 
