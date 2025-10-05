@@ -5,7 +5,7 @@ import cors from "cors";
 import { connectDB } from "./database/db.js";
 import { errorMiddleware } from "./middlewares/errorMiddleware.js";
 import authRouter from "./routes/authRouter.js";
-import bookRouter from "./routes/bookRouter.js"
+import ticketRouter from "./routes/ticketRouter.js"
 import borrowRouter from "./routes/borrowRouter.js"
 import userRouter from "./routes/userRouter.js"
 import expressFileupload from "express-fileupload"
@@ -36,7 +36,7 @@ app.use(expressFileupload({
 
 
 app.use("/api/v1/auth", authRouter);
-app.use("/api/v1/book", bookRouter);
+app.use("/api/v1/ticket", ticketRouter);
 app.use("/api/v1/borrow", borrowRouter);
 app.use("/api/v1/user", userRouter);
 

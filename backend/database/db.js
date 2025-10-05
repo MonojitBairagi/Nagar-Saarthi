@@ -2,7 +2,7 @@ import mongoose  from "mongoose";
 
 export const connectDB =  ()=>{
     mongoose.connect(process.env.MONGO_URI,{
-        dbName:"library_management_system"
+        dbName:"Nagar_Saarthi"
     }).then(()=>{
         console.log(`Database connected succesfully`)
     }).catch(err=>{

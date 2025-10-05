@@ -47,16 +47,16 @@
 
 import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { recordBorrowBook } from '../store/slices/borrowSlice';
-import { toggleRecordBookPopup } from '../store/slices/popUpSlice';
+import { recordBorrowTicket } from '../store/slices/borrowSlice';
+import { toggleRecordTicketPopup } from '../store/slices/popUpSlice';
 
-const RecordBookPopup = ({ bookId }) => {
+const RecordTicketPopup = ({ ticketId }) => {
   const dispatch = useDispatch();
   const [email, setEmail] = useState("");
 
-  const handleRecordBook = (e) => {
+  const handleRecordTicket = (e) => {
     e.preventDefault();
-    dispatch(recordBorrowBook({ email, bookId }));
+    dispatch(recordBorrowTicket({ email, ticketId }));
   };
 
   return (
@@ -64,7 +64,7 @@ const RecordBookPopup = ({ bookId }) => {
       <div className="w-full bg-white rounded-lg shadow-lg md:w-1/3 text-[#001F3F]">
         <div className="p-6">
           <h3 className="text-xl font-bold mb-4">Assign Staff</h3>
-          <form onSubmit={handleRecordBook}>
+          <form onSubmit={handleRecordTicket}>
             <div className="mb-4">
               <label className="block font-medium">Staff Email</label>
               <input
@@ -80,7 +80,7 @@ const RecordBookPopup = ({ bookId }) => {
               <button
                 type="button"
                 className="px-4 py-2 bg-gray-200 text-[#001F3F] rounded-md hover:bg-gray-300"
-                onClick={() => dispatch(toggleRecordBookPopup())}
+                onClick={() => dispatch(toggleRecordTicketPopup())}
               >
                 Close
               </button>
@@ -98,5 +98,5 @@ const RecordBookPopup = ({ bookId }) => {
   );
 };
 
-export default RecordBookPopup;
+export default RecordTicketPopup;
 

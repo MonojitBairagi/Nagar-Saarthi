@@ -6,37 +6,37 @@ const popupSlice = createSlice({
     name: "popup",
     initialState: {
         settingPopup: false,
-        addBookPopup: false,
-        readBookPopup: false,
-        recordBookPopup: false,
-        returnBookPopup: false,
+        addTicketPopup: false,
+        readTicketPopup: false,
+        recordTicketPopup: false,
+        returnTicketPopup: false,
         addNewAdminPopup: false,
     },
     reducers: {
         toggleSettingPopup(state){
             state.settingPopup = !state.settingPopup;
         },
-        toggleAddBookPopup(state){
-            state.addBookPopup = !state.addBookPopup;
+        toggleAddTicketPopup(state){
+            state.addTicketPopup = !state.addTicketPopup;
         },
-        toggleReadBookPopup(state){
-            state.readBookPopup = !state.readBookPopup;
+        toggleReadTicketPopup(state){
+            state.readTicketPopup = !state.readTicketPopup;
         },
-        toggleRecordBookPopup(state){
-            state.recordBookPopup = !state.recordBookPopup;
+        toggleRecordTicketPopup(state){
+            state.recordTicketPopup = !state.recordTicketPopup;
         },
         toggleAddNewAdminPopup(state){
             state.addNewAdminPopup = !state.addNewAdminPopup;
         },
-        toggleReturnBookPopup(state){
-            state.returnBookPopup = !state.returnBookPopup;
+        toggleReturnTicketPopup(state){
+            state.returnTicketPopup = !state.returnTicketPopup;
         },
         closeAllPopup(state){
-            state.addBookPopup = false;
+            state.addTicketPopup = false;
             state.addNewAdminPopup = false;
-            state.readBookPopup = false;
-            state.recordBookPopup = false;
-            state.returnBookPopup = false;
+            state.readTicketPopup = false;
+            state.recordTicketPopup = false;
+            state.returnTicketPopup = false;
             state.settingPopup = false;
         },
     },
@@ -44,11 +44,11 @@ const popupSlice = createSlice({
 
 export const {
     closeAllPopup, 
-    toggleAddBookPopup,
+    toggleAddTicketPopup,
     toggleAddNewAdminPopup,
-    toggleReadBookPopup,
-    toggleRecordBookPopup,
-    toggleReturnBookPopup,
+    toggleReadTicketPopup,
+    toggleRecordTicketPopup,
+    toggleReturnTicketPopup,
     toggleSettingPopup
 } = popupSlice.actions;
 

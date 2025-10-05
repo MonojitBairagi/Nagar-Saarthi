@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
-import { toggleRecordBookPopup } from "./popUpSlice";
+import { toggleRecordTicketPopup } from "./popUpSlice";
 
 const API_BASE = import.meta.env.VITE_BACKEND_URL;
 
@@ -9,62 +9,62 @@ const borrowSlice = createSlice({
     initialState: {
         loading: false,
         error: null,
-        userBorrowedBooks: [],
-        allBorrowedBooks: [],
+        userBorrowedTickets: [],
+        allBorrowedTickets: [],
         message: null,
     },
     reducers: {
-        fetchUserBorrowedBooksRequest(state){
+        fetchUserBorrowedTicketsRequest(state){
             state.loading=true;
             state.error=null;
             state.message=null;
         },
-        fetchUserBorrowedBooksSuccess(state, action){
+        fetchUserBorrowedTicketsSuccess(state, action){
             state.loading=false;
-            state.userBorrowedBooks=action.payload;
+            state.userBorrowedTickets=action.payload;
         },
-        fetchUserBorrowedBooksFailed(state, action){
+        fetchUserBorrowedTicketsFailed(state, action){
             state.loading=false;
             state.error=action.payload;
         },
-        recordBookRequest(state){
+        recordTicketRequest(state){
             state.loading=true;
             state.error=null;
             state.message=null;
         },
-        recordBookSuccess(state, action){
+        recordTicketSuccess(state, action){
             state.loading=false;
             state.message=action.payload;
         },
-        recordBookFailed(state, action){
+        recordTicketFailed(state, action){
             state.loading=false;
             state.error=action.payload;
             state.message=null;
         },
-        fetchAllBorrowedBooksRequest(state){
+        fetchAllBorrowedTicketsRequest(state){
             state.loading=true;
             state.error=null;
             state.message=null;
         },
-        fetchAllBorrowedBooksSuccess(state, action){
+        fetchAllBorrowedTicketsSuccess(state, action){
             state.loading=false;
-            state.allBorrowedBooks=action.payload;
+            state.allBorrowedTickets=action.payload;
         },
-        fetchAllBorrowedBooksFailed(state, action){
+        fetchAllBorrowedTicketsFailed(state, action){
             state.loading=false;
             state.error=action.payload;
         },
 
-        returnBookRequest(state){
+        returnTicketRequest(state){
             state.loading=true;
             state.error=null;
             state.message=null;
         },
-        returnBookSuccess(state, action){
+        returnTicketSuccess(state, action){
             state.loading=false;
             state.message=action.payload;
         },
-        returnBookFailed(state, action){
+        returnTicketFailed(state, action){
             state.loading=false;
             state.error=action.payload;
             state.message=null;
@@ -77,41 +77,41 @@ const borrowSlice = createSlice({
     },
 });
 
-export const fetchUserBorrowedBooks = ()=>async(dispatch)=>{
-    dispatch(borrowSlice.actions.fetchUserBorrowedBooksRequest());
-    await axios.get(`${API_BASE}/api/v1/borrow/my-borrowed-books`, { withCredentials: true}).then((res)=>{
+export const fetchUserBorrowedTickets = ()=>async(dispatch)=>{
+    dispatch(borrowSlice.actions.fetchUserBorrowedTicketsRequest());
+    await axios.get(`${API_BASE}/api/v1/borrow/my-borrowed-tickets`, { withCredentials: true}).then((res)=>{
         dispatch(
-            borrowSlice.actions.fetchUserBorrowedBooksSuccess(
-                res.data.borrowedBooks
+            borrowSlice.actions.fetchUserBorrowedTicketsSuccess(
+                res.data.borrowedTickets
             )
         );
     }).catch(err=>{
-        dispatch(borrowSlice.actions.fetchUserBorrowedBooksFailed(
+        dispatch(borrowSlice.actions.fetchUserBorrowedTicketsFailed(
             err.response.data.message
         )
     );
     });
 };
 
-export const fetchAllBorrowedBooks = () => async (dispatch) => {
-    dispatch(borrowSlice.actions.fetchAllBorrowedBooksRequest());
-    await axios.get(`${API_BASE}/api/v1/borrow/borrowed-books-by-users`, { withCredentials: true }).then((res)=>{
+export const fetchAllBorrowedTickets = () => async (dispatch) => {
+    dispatch(borrowSlice.actions.fetchAllBorrowedTicketsRequest());
+    await axios.get(`${API_BASE}/api/v1/borrow/borrowed-tickets-by-users`, { withCredentials: true }).then((res)=>{
         dispatch(
-            borrowSlice.actions.fetchAllBorrowedBooksSuccess(
-                res.data.borrowedBooks
+            borrowSlice.actions.fetchAllBorrowedTicketsSuccess(
+                res.data.borrowedTickets
             )
         );
     }).catch(err=>{
-        dispatch(borrowSlice.actions.fetchAllBorrowedBooksFailed(
+        dispatch(borrowSlice.actions.fetchAllBorrowedTicketsFailed(
             err.response.data.message
         )
     );
     });
 };
 
-export const recordBorrowBook =({email, bookId})=>async(dispatch)=>{
-    dispatch(borrowSlice.actions.recordBookRequest());
-    await axios.post(`${API_BASE}/api/v1/borrow/record-borrow-book/${bookId}`,
+export const recordBorrowTicket =({email, ticketId})=>async(dispatch)=>{
+    dispatch(borrowSlice.actions.recordTicketRequest());
+    await axios.post(`${API_BASE}/api/v1/borrow/record-borrow-ticket/${ticketId}`,
         {email},{
             withCredentials:true,
             headers: {
@@ -119,16 +119,16 @@ export const recordBorrowBook =({email, bookId})=>async(dispatch)=>{
             },
         }
     ).then(res=>{
-        dispatch(borrowSlice.actions.recordBookSuccess(res.data.message));
-        dispatch(toggleRecordBookPopup());
+        dispatch(borrowSlice.actions.recordTicketSuccess(res.data.message));
+        dispatch(toggleRecordTicketPopup());
     }).catch(err=>{
-        dispatch(borrowSlice.actions.recordBookFailed(err.response.data.message));
+        dispatch(borrowSlice.actions.recordTicketFailed(err.response.data.message));
     });
 };
 
-export const returnBook = ({ email, bookId }) => async(dispatch) => {
-    dispatch(borrowSlice.actions.returnBookRequest());
-    await axios.put(`${API_BASE}/api/v1/borrow/return-borrowed-book/${bookId}`,
+export const returnTicket = ({ email, ticketId }) => async(dispatch) => {
+    dispatch(borrowSlice.actions.returnTicketRequest());
+    await axios.put(`${API_BASE}/api/v1/borrow/return-borrowed-ticket/${ticketId}`,
        {email},
        {
         withCredentials: true,
@@ -137,9 +137,9 @@ export const returnBook = ({ email, bookId }) => async(dispatch) => {
         },
        } 
     ).then(res=>{
-        dispatch(borrowSlice.actions.returnBookSuccess(res.data.message));
+        dispatch(borrowSlice.actions.returnTicketSuccess(res.data.message));
     }).catch(err=>{
-        dispatch(borrowSlice.actions.returnBookFailed(err.response.data.message));
+        dispatch(borrowSlice.actions.returnTicketFailed(err.response.data.message));
     });
 };
 

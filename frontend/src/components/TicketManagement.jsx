@@ -1,42 +1,42 @@
 import React, { useEffect, useState } from "react";
 import { BookA, NotebookPen, NotebookPenIcon } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
-import { toggleAddBookPopup, toggleReadBookPopup, toggleRecordBookPopup } from "../store/slices/popUpSlice";
+import { toggleAddTicketPopup, toggleReadTicketPopup, toggleRecordTicketPopup } from "../store/slices/popUpSlice";
 import { toast } from "react-toastify";
-import { fetchAllBooks, resetBookSlice, updateBookStatus} from "../store/slices/bookSlice";
-import { fetchAllBorrowedBooks, resetBorrowSlice } from "../store/slices/borrowSlice";
+import { fetchAllTickets, resetTicketSlice, updateTicketStatus} from "../store/slices/ticketSlice";
+import { fetchAllBorrowedTickets, resetBorrowSlice } from "../store/slices/borrowSlice";
 import Header from "../layout/Header";
-import AddBookPopup from "../popups/AddBookPopup";
-import ReadBookPopup from "../popups/ReadBookPopup";
-import RecordBookPopup from "../popups/RecordBookPopup";
+import AddTicketPopup from "../popups/AddTicketPopup";
+import ReadTicketPopup from "../popups/ReadTicketPopup";
+import RecordTicketPopup from "../popups/RecordTicketPopup";
 
-const BookManagement = () => {
+const TicketManagement = () => {
   const dispatch = useDispatch();
 
-  const { loading, error, message, books } = useSelector(state => state.book);
+  const { loading, error, message, tickets } = useSelector(state => state.ticket);
   const { isAuthenticated, user } = useSelector(state => state.auth);
-  const { addBookPopup, readBookPopup, recordBookPopup } = useSelector((state) => state.popup);
+  const { addTicketPopup, readTicketPopup, recordTicketPopup } = useSelector((state) => state.popup);
   const { loading: borrowSliceLoading, error: borrowSliceError, message: borrowSliceMessage } = useSelector((state) => state.borrow);
 
-  const [readBook, setReadBook] = useState({});
+  const [readTicket, setReadTicket] = useState({});
   const openReadPopup = (id) => {
-    const book = books.find(book => book._id === id);
-    setReadBook(book);
-    dispatch(toggleReadBookPopup());
+    const ticket = tickets.find(ticket => ticket._id === id);
+    setReadTicket(ticket);
+    dispatch(toggleReadTicketPopup());
   };
 
-  const [borrowBookId, setBorrowBookId] = useState("");
-  const openRecordBookPopup = (bookId) => {
-    console.log("Book ID passed:", bookId);
-    setBorrowBookId(bookId);
-    dispatch(toggleRecordBookPopup());
+  const [borrowTicketId, setBorrowTicketId] = useState("");
+  const openRecordTicketPopup = (ticketId) => {
+    console.log("Ticket ID passed:", ticketId);
+    setBorrowTicketId(ticketId);
+    dispatch(toggleRecordTicketPopup());
   };
 
-  const handleStatusChange = (bookId, newStatus) => {
-  dispatch(updateBookStatus({ bookId, status: newStatus }))
+  const handleStatusChange = (ticketId, newStatus) => {
+  dispatch(updateTicketStatus({ ticketId, status: newStatus }))
     .then(() => {
       toast.success("Status updated successfully!");
-      dispatch(fetchAllBooks()); // Refresh list
+      dispatch(fetchAllTickets()); // Refresh list
     })
     .catch(() => toast.error("Failed to update status"));
 };
@@ -44,14 +44,14 @@ const BookManagement = () => {
   useEffect(() => {
     if (message || borrowSliceMessage) {
       toast.success(message || borrowSliceMessage);
-      dispatch(fetchAllBooks());
-      dispatch(fetchAllBorrowedBooks());
+      dispatch(fetchAllTickets());
+      dispatch(fetchAllBorrowedTickets());
       dispatch(resetBorrowSlice());
       dispatch(resetBookSlice());
     }
     if (error || borrowSliceError) {
       toast.error(error || borrowSliceError);
-      dispatch(resetBookSlice());
+      dispatch(resetTicketSlice());
       dispatch(resetBorrowSlice());
     }
   }, [dispatch, message, error, loading, borrowSliceError, borrowSliceLoading, borrowSliceMessage]);
@@ -61,8 +61,8 @@ const BookManagement = () => {
     setSearchedKeyword(e.target.value.toLowerCase());
   };
 
-  const searchedBooks = books.filter(book =>
-    book.title.toLowerCase().includes(searchedKeyword)
+  const searchedTickets = tickets.filter(ticket =>
+    ticket.title.toLowerCase().includes(searchedKeyword)
   );
 
   return <>
@@ -75,7 +75,7 @@ const BookManagement = () => {
         <div className="flex flex-col lg:flex-row space-y-4 lg:space-y-0 lg:space-x-4 ">
           {
             isAuthenticated && (
-              <button className="relative pl-14 w-full sm:w-52 flex gap-4 justify-center items-center py-2 px-4 bg-[#001F3F] text-white rounded-md hover:bg-[#003366]" onClick={() => dispatch(toggleAddBookPopup())}>
+              <button className="relative pl-14 w-full sm:w-52 flex gap-4 justify-center items-center py-2 px-4 bg-[#001F3F] text-white rounded-md hover:bg-[#003366]" onClick={() => dispatch(toggleAddTicketPopup())}>
                 <span className="bg-white flex justify-center items-center overflow-hidden rounded-full text-black w-[25px] h-[25px] text-[27px] absolute left-5">+</span>
                 Generate Ticket
               </button>
@@ -87,7 +87,7 @@ const BookManagement = () => {
 
       {/* Table */}
       {
-        books && books.length > 0 ? (
+        tickets && tickets.length > 0 ? (
 
           <div className="mt-6 overflow-auto bg-white rounded-md shadow-lg">
   <table className="min-w-full border-collapse">
@@ -105,20 +105,20 @@ const BookManagement = () => {
       </tr>
     </thead>
     <tbody>
-      {searchedBooks.map((book, index) => (
+      {searchedTickets.map((ticket, index) => (
         <tr
-          key={book._id}
+          key={ticket._id}
           className={`transition duration-200 ${
             (index + 1) % 2 === 0 ? "bg-[#f2f8ff]" : "bg-white"
           } hover:bg-[#f0f8ff]`}
         >
           <td className="px-4 py-2">{index + 1}</td>
-          <td className="px-4 py-2">{book.title}</td>
-          <td className="px-4 py-2">{book.author}</td>
-          <td className="px-4 py-2">{book.addedDate}</td>
+          <td className="px-4 py-2">{ticket.title}</td>
+          <td className="px-4 py-2">{ticket.author}</td>
+          <td className="px-4 py-2">{ticket.addedDate}</td>
           <td className="px-4 py-2">
-            {book.bookImage ? (
-            <img src={book.bookImage} alt={book.title} className="w-16 h-16 object-cover rounded-md"/>
+            {ticket.ticketImage ? (
+            <img src={ticket.ticketImage} alt={ticket.title} className="w-16 h-16 object-cover rounded-md"/>
             ) : (
             "No Image"
             )}
@@ -126,8 +126,8 @@ const BookManagement = () => {
           <td className="px-4 py-2">
             {user?.role === "Admin" ? (
             <select
-            value={book.status}
-            onChange={(e) => handleStatusChange(book._id, e.target.value)}
+            value={ticket.status}
+            onChange={(e) => handleStatusChange(ticket._id, e.target.value)}
             className="border px-2 py-1 rounded-md"
             >
             <option value="OPEN">OPEN</option>
@@ -135,21 +135,21 @@ const BookManagement = () => {
             <option value="RESOLVED">RESOLVED</option>
             </select>
             ) : (
-            book.status
+            ticket.status
             )}
           </td>
 
           <td className="px-4 py-2 flex space-x-2 my-3 justify-center">
             {/* Read Book icon visible to all authenticated users */}
             <BookA
-              onClick={() => openReadPopup(book._id)}
+              onClick={() => openReadPopup(ticket._id)}
               className="cursor-pointer hover:text-[#003366]"
             />
 
             {/* Record Book icon visible only to Admins */}
             {user?.role === "Admin" && (
             <NotebookPen
-              onClick={() => openRecordBookPopup(book._id)}
+              onClick={() => openRecordTicketPopup(ticket._id)}
               className="cursor-pointer hover:text-[#003366]"
             />
             )}
@@ -163,16 +163,16 @@ const BookManagement = () => {
 
 
         ) : (
-          <h3 className="text-3xl mt-5 font-medium">No books found in library</h3>
+          <h3 className="text-3xl mt-5 font-medium">No tickets found !</h3>
         )
       }
     </main>
 
-    {addBookPopup && <AddBookPopup />}
-    {readBookPopup && <ReadBookPopup book={readBook} />}
-    {recordBookPopup && <RecordBookPopup bookId={borrowBookId} />}
+    {addTicketPopup && <AddTicketPopup />}
+    {readTicketPopup && <ReadTicketPopup ticket={readTicket} />}
+    {recordTicketPopup && <RecordTicketPopup ticketId={borrowTicketId} />}
   </>;
 };
 
-export default BookManagement;
+export default TicketManagement;
 

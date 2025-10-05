@@ -30,8 +30,8 @@ const userSchema = new mongoose.Schema({
 
     accountVerified:{type:Boolean,default:false},
 
-    borrowBooks:[{
-        bookId:{
+    borrowTickets:[{
+        ticketId:{
             type:mongoose.Schema.Types.ObjectId,
             ref:"Borrow"
         },
@@ -40,7 +40,7 @@ const userSchema = new mongoose.Schema({
             default:false,
 
         },
-        bookTitle:String,
+        ticketTitle:String,
         borrowedDate:Date,
         dueDate:Date,
 

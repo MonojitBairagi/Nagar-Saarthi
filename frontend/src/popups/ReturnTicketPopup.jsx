@@ -47,24 +47,24 @@
 
 import React from 'react';
 import { useDispatch } from 'react-redux';
-import { toggleReturnBookPopup } from '../store/slices/popUpSlice';
-import { returnBook } from '../store/slices/borrowSlice';
+import { toggleReturnTicketPopup } from '../store/slices/popUpSlice';
+import { returnTicket } from '../store/slices/borrowSlice';
 
-const ReturnBookPopup = ({ bookId, email }) => {
+const ReturnTicketPopup = ({ ticketId, email }) => {
   const dispatch = useDispatch();
 
-  const handleReturnBook = (e) => {
+  const handleReturnTicket = (e) => {
     e.preventDefault();
-    dispatch(returnBook({ email, bookId }));
-    dispatch(toggleReturnBookPopup());
+    dispatch(returnTicket({ email, ticketId }));
+    dispatch(toggleReturnTicketPopup());
   };
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 p-5 flex items-center justify-center z-50">
       <div className="w-full bg-white rounded-lg shadow-lg md:w-1/3 text-[#001F3F]">
         <div className="p-6">
-          <h3 className="text-xl font-bold mb-4">Return Book</h3>
-          <form onSubmit={handleReturnBook}>
+          <h3 className="text-xl font-bold mb-4">Return Ticket</h3>
+          <form onSubmit={handleReturnTicket}>
             <div className="mb-4">
               <label className="block font-medium">User Email</label>
               <input
@@ -80,7 +80,7 @@ const ReturnBookPopup = ({ bookId, email }) => {
               <button
                 type="button"
                 className="px-4 py-2 bg-gray-200 text-[#001F3F] rounded-md hover:bg-gray-300"
-                onClick={() => dispatch(toggleReturnBookPopup())}
+                onClick={() => dispatch(toggleReturnTicketPopup())}
               >
                 Close
               </button>
@@ -98,4 +98,4 @@ const ReturnBookPopup = ({ bookId, email }) => {
   );
 };
 
-export default ReturnBookPopup;
+export default ReturnTicketPopup;

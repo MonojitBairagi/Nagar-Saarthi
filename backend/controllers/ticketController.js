@@ -1,5 +1,5 @@
 import { catchAsyncErrors } from "../middlewares/catchAsyncErrors.js";
-import { Book } from "../models/bookModel.js";
+import { Ticket } from "../models/ticketModel.js";
 import { User } from "../models/userModel.js";
 import ErrorHandler from "../middlewares/errorMiddleware.js";
 import cloudinary from "../config/cloudinary.js";
@@ -31,16 +31,16 @@ import cloudinary from "../config/cloudinary.js";
 //   });
 // });
 
-export const addBook = catchAsyncErrors(async (req, res, next) => {
-  const { title, author, description, addedDate } = req.body;
+export const addTicket = catchAsyncErrors(async (req, res, next) => {
+  const { issue, location, description, addedDate } = req.body;
 
-  if (!title || !author || !description) {
+  if (!issue || !location || !description) {
     return next(new ErrorHandler("All fields are required", 400));
   }
 
   let bookData = { 
-    title, 
-    author, 
+    issue, 
+    location, 
     description, 
     addedDate,
     createdBy: req.user._id // record who added the ticket
@@ -49,63 +49,79 @@ export const addBook = catchAsyncErrors(async (req, res, next) => {
   if (req.file) {
     // Upload to Cloudinary
     const result = await cloudinary.v2.uploader.upload(req.file.path, {
-      folder: "books",
+      folder: "tickets",
     });
-    bookData.bookImage = result.secure_url; // store the Cloudinary URL
+    ticketData.ticketImage = result.secure_url; // store the Cloudinary URL
   }
 
-  const book = await Book.create(bookData); // include bookImage and createdBy
+  const ticket = await Ticket.create(ticketData); // include bookImage and createdBy
 
   res.status(201).json({
     success: true,
     message: "Ticket generated successfully",
-    book,
+    ticket,
   });
 });
 
 
 
-export const deleteBook = catchAsyncErrors(async (req, res, next) => {
+export const deleteTicket = catchAsyncErrors(async (req, res, next) => {
   const { id } = req.params;
 
-  const book = await Book.findById(id);
+  const ticket = await Ticket.findById(id);
 
-  if (!book) {
-    return next(new ErrorHandler("Book not found", 404));
+  if (!ticket) {
+    return next(new ErrorHandler("Ticket not found", 404));
   }
 
-  await book.deleteOne();
+  await ticket.deleteOne();
 
   res.status(200).json({
     success: true,
-    message: "Book deleted successfully",
+    message: "Ticket deleted successfully",
   });
 });
 
 
-export const getAllBooks = catchAsyncErrors(async (req, res, next) => {
-  const books = await Book.find();
+export const getAllTickets = catchAsyncErrors(async (req, res, next) => {
+  const tickets = await Ticket.find();
 
   res.status(200).json({
     success: true,
-    books,
+    tickets,
   });
 });
 
 // controllers/bookController.js
-export const updateBookStatus = async (req, res, next) => {
+export const updateTicketStatus = async (req, res, next) => {
   try {
     const { status } = req.body;
     if (!["OPEN", "IN PROGRESS", "RESOLVED"].includes(status)) {
       return res.status(400).json({ success: false, message: "Invalid status" });
     }
-    const book = await Book.findByIdAndUpdate(
-      req.params.bookId,
+    const ticket = await Ticket.findByIdAndUpdate(
+      req.params.ticketId,
       { status },
       { new: true }
     );
-    res.status(200).json({ success: true, book });
+    res.status(200).json({ success: true, ticket });
   } catch (error) {
     next(error);
   }
 };
+
+// @desc    Get all tickets created by the logged-in user
+// @route   GET /api/books/mytickets
+// @access  Private
+export const getMyTickets = async (req, res) => {
+  try {
+    // Find books where createdBy matches the logged-in user
+    const myTickets = await Ticket.find({ createdBy: req.user._id })
+      .sort({ createdAt: -1 }); // newest first
+
+    res.status(200).json(myTickets);
+  } catch (error) {
+    res.status(500).json({ message: "Failed to fetch user tickets", error });
+  }
+};
+

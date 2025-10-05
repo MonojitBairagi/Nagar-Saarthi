@@ -1,12 +1,12 @@
 import mongoose from "mongoose";
 
-const bookSchema = new mongoose.Schema({
-  title: {
+const ticketSchema = new mongoose.Schema({
+  issue: {
     type: String,
     required: true,
     trim: true,
   },
-  author: {
+  location: {
     type: String,
     required: true,
     trim: true,
@@ -43,4 +43,4 @@ const bookSchema = new mongoose.Schema({
   }
 );
 
-export const Book = mongoose.model("Book", bookSchema);
+export const Ticket = mongoose.model("Ticket", ticketSchema);

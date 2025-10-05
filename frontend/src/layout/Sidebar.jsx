@@ -55,7 +55,7 @@ const SideBar = ({ isSideBarOpen, setIsSideBarOpen, setSelectedComponent }) => {
             <span>Dashboard</span>
           </button>
 
-          <button onClick={() => setSelectedComponent("Books")} className="w-full py-2 font-semibold rounded-lg hover:bg-[#003366] flex items-center space-x-3 transition text-white"> {/* [style-modified] */}
+          <button onClick={() => setSelectedComponent("Tickets")} className="w-full py-2 font-semibold rounded-lg hover:bg-[#003366] flex items-center space-x-3 transition text-white"> {/* [style-modified] */}
             <img src={bookIcon} alt="icon" className="w-5 h-5" />
             <span>Tickets</span>
           </button>
@@ -74,6 +74,11 @@ const SideBar = ({ isSideBarOpen, setIsSideBarOpen, setSelectedComponent }) => {
                 <span>Users</span>
               </button>
 
+              <button onClick={() => setSelectedComponent("Staff")} className="w-full py-2 font-semibold rounded-lg hover:bg-[#003366] flex items-center space-x-3 transition text-white"> {/* [style-modified] */}
+                <img src={usersIcon} alt="icon" className="w-5 h-5" />
+                <span>Staff</span>
+              </button>
+
               <button onClick={() => dispatch(toggleAddNewAdminPopup())} className="w-full py-2 font-semibold rounded-lg hover:bg-[#003366] flex items-center space-x-3 transition text-white"> {/* [style-modified] */}
                 <RiAdminFill className="w-5 h-5" />
                 <span>Add New Admin</span>
@@ -82,9 +87,16 @@ const SideBar = ({ isSideBarOpen, setIsSideBarOpen, setSelectedComponent }) => {
           )}
 
           {isAuthenticated && user?.role === "User" && (
-            <button onClick={() => setSelectedComponent("My Borrowed Books")} className="w-full py-2 font-semibold rounded-lg hover:bg-[#003366] flex items-center space-x-3 transition text-white"> {/* [style-modified] */}
+            <button onClick={() => setSelectedComponent("My Tickets")} className="w-full py-2 font-semibold rounded-lg hover:bg-[#003366] flex items-center space-x-3 transition text-white"> {/* [style-modified] */}
               <img src={catalogIcon} alt="icon" className="w-5 h-5" />
               <span>My Tickets</span>
+            </button>
+          )}
+
+          {isAuthenticated && user?.role === "Staff" && (
+            <button onClick={() => setSelectedComponent("My Assigned Tasks")} className="w-full py-2 font-semibold rounded-lg hover:bg-[#003366] flex items-center space-x-3 transition text-white"> {/* [style-modified] */}
+              <img src={catalogIcon} alt="icon" className="w-5 h-5" />
+              <span>My Assigned Tasks</span>
             </button>
           )}
 

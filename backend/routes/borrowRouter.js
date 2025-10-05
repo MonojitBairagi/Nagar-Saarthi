@@ -1,9 +1,9 @@
 import express from "express"
 import {
-    borrowedBooks,
-    getBorrowedBooksForAdmin,
-    recordBorrowedBook,
-    returnBorrowBook,
+    borrowedTickets,
+    getBorrowedTicketsForAdmin,
+    recordBorrowedTicket,
+    returnBorrowTicket,
 } from "../controllers/borrowControllers.js"
 
 import{
@@ -16,16 +16,16 @@ import{
 
 const router = express.Router();
 
-router.post("/record-borrow-book/:bookId",isAuthenticated,isAuthorized("Admin"),recordBorrowedBook);
+router.post("/record-borrow-ticket/:ticketId",isAuthenticated,isAuthorized("Admin"),recordBorrowedTicket);
 
-router.get("/borrowed-books-by-users",isAuthenticated,isAuthorized("Admin"),getBorrowedBooksForAdmin)
+router.get("/borrowed-tickets-by-users",isAuthenticated,isAuthorized("Admin"),getBorrowedTicketsForAdmin)
 
-router.get("/my-borrowed-books",isAuthenticated,borrowedBooks);
+router.get("/my-borrowed-tickets",isAuthenticated,borrowedTickets);
 
-router.put("/return-borrowed-book/:bookId",
+router.put("/return-borrowed-ticket/:ticketId",
     isAuthenticated,
     isAuthorized("Admin"),
-    returnBorrowBook
+    returnBorrowTicket
 )
 
 export default router;

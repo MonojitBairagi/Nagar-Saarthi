@@ -1,8 +1,8 @@
 import React from 'react';
 import { useDispatch } from 'react-redux';
-import { toggleReadBookPopup } from '../store/slices/popUpSlice';
+import { toggleReadTicketPopup } from '../store/slices/popUpSlice';
 
-const ReadBookPopup = ({ book }) => {
+const ReadTicketPopup = ({ ticket }) => {
   const dispatch = useDispatch();
 
   return (
@@ -14,7 +14,7 @@ const ReadBookPopup = ({ book }) => {
           <h2 className="text-lg font-bold">View Ticket Info</h2>
           <button
             className="text-white text-lg font-bold"
-            onClick={() => dispatch(toggleReadBookPopup())}
+            onClick={() => dispatch(toggleReadTicketPopup())}
           >
             &times;
           </button>
@@ -25,14 +25,14 @@ const ReadBookPopup = ({ book }) => {
           <div>
             <label className="block font-semibold">Location</label>
             <p className="border-2 border-[#001F3F] px-4 py-2 bg-[#F0F4F8] rounded-md">
-              {book?.author}
+              {book?.location}
             </p>
           </div>
 
           <div>
             <label className="block font-semibold">Issue</label>
             <p className="border-2 border-[#001F3F] px-4 py-2 bg-[#F0F4F8] rounded-md">
-              {book?.title}
+              {book?.issue}
             </p>
           </div>
 
@@ -49,7 +49,7 @@ const ReadBookPopup = ({ book }) => {
           <button
             className="px-4 py-2 bg-[#001F3F] text-white rounded-md hover:bg-[#003366]"
             type="button"
-            onClick={() => dispatch(toggleReadBookPopup())}
+            onClick={() => dispatch(toggleReadTicketPopup())}
           >
             Close
           </button>
@@ -59,4 +59,4 @@ const ReadBookPopup = ({ book }) => {
   );
 };
 
-export default ReadBookPopup;
+export default ReadTicketPopup;

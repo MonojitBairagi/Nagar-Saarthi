@@ -171,7 +171,7 @@ const Users = () => {
                 <th className="px-4 py-2 text-left">Name</th>
                 <th className="px-4 py-2 text-left">Email</th>
                 <th className="px-4 py-2 text-left">Role</th>
-                <th className="px-4 py-2 text-center">No. of Books Borrowed</th>
+                <th className="px-4 py-2 text-center">No. of Complaints submitted</th>
                 <th className="px-4 py-2 text-center">Registered On</th>
               </tr>
             </thead>

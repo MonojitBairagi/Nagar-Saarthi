@@ -1,30 +1,30 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { addBook, fetchAllBooks } from "../store/slices/bookSlice";
-import { toggleAddBookPopup } from "../store/slices/popUpSlice";
+import { addTicket, fetchAllTickets } from "../store/slices/ticketSlice";
+import { toggleAddTicketPopup } from "../store/slices/popUpSlice";
 import { toast } from "react-toastify";
 
-const AddBookPopup = () => {
+const AddTicketPopup = () => {
   const dispatch = useDispatch();
-  const { message, loading } = useSelector(state => state.book);
+  const { message, loading } = useSelector(state => state.ticket);
 
-  const [title, setTitle] = useState("");
-  const [author, setAuthor] = useState("");
+  const [issue, setIssue] = useState("");
+  const [location, setLocation] = useState("");
   const [addedDate, setAddedDate] = useState(new Date().toISOString().slice(0, 10));
   const [description, setDescription] = useState("");
   const [image, setImage] = useState("");
 
-  const handleAddBook = (e) => {
+  const handleAddTicket = (e) => {
     e.preventDefault();
     const formData = new FormData();
-    formData.append("title", title);
-    formData.append("author", author);
+    formData.append("issue", issue);
+    formData.append("location", location);
     formData.append("addedDate", addedDate);
     formData.append("description", description);
     if (image) {
       formData.append("image", image); // new field
     }
-    dispatch(addBook(formData));
+    dispatch(addTicket(formData));
   };
 
   return (
@@ -32,13 +32,13 @@ const AddBookPopup = () => {
       <div className="w-full bg-white rounded-lg shadow-lg md:w-1/3">
         <div className="p-6 text-[#001F3F]">
           <h3 className="text-xl font-bold mb-4">Generate Ticket</h3>
-          <form onSubmit={handleAddBook}>
+          <form onSubmit={handleAddTicket}>
             <div className="mb-4">
               <label className="block font-medium">Issue (in brief)</label>
               <input
                 type="text"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
+                value={issue}
+                onChange={(e) => setIssue(e.target.value)}
                 placeholder="Issue (in brief)"
                 className="w-full px-4 py-2 border-2 border-[#001F3F] rounded-md"
                 required
@@ -49,8 +49,8 @@ const AddBookPopup = () => {
               <label className="block font-medium">Location</label>
               <input
                 type="text"
-                value={author}
-                onChange={(e) => setAuthor(e.target.value)}
+                value={location}
+                onChange={(e) => setLocation(e.target.value)}
                 placeholder="Location"
                 className="w-full px-4 py-2 border-2 border-[#001F3F] rounded-md"
                 required
@@ -96,7 +96,7 @@ const AddBookPopup = () => {
                 className="px-4 py-2 bg-gray-200 rounded-md hover:bg-gray-300 text-[#001F3F] font-medium"
                 type="button"
                 onClick={() => {
-                  dispatch(toggleAddBookPopup());
+                  dispatch(toggleAddTicketPopup());
                 }}
               >
                 Close
@@ -115,5 +115,5 @@ const AddBookPopup = () => {
   );
 };
 
-export default AddBookPopup;
+export default AddTicketPopup;
 

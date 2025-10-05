@@ -47,21 +47,21 @@ import SideBar from "./layout/Sidebar";
 import { useDispatch, useSelector } from "react-redux";
 import { getUser } from "./store/slices/authSlice";
 import { fetchAllUsers } from "./store/slices/userSlice";
-import { fetchAllBorrowedBooks, fetchUserBorrowedBooks } from "./store/slices/borrowSlice";
-import { fetchAllBooks } from "./store/slices/bookSlice";
+import { fetchAllBorrowedTickets, fetchUserBorrowedTickets } from "./store/slices/borrowSlice";
+import { fetchAllTickets } from "./store/slices/ticketSlice";
 
 const App = () => {
   const { user, isAuthenticated } = useSelector(state => state.auth);
   const dispatch = useDispatch();
   useEffect(()=>{
     dispatch(getUser());
-    dispatch(fetchAllBooks());
+    dispatch(fetchAllTickets());
     if(isAuthenticated && user ?.role === "Admin"){
       dispatch(fetchAllUsers());
-      dispatch(fetchAllBorrowedBooks());
+      dispatch(fetchAllBorrowedTickets());
     }
     if(isAuthenticated && user ?.role === "User"){
-      dispatch(fetchUserBorrowedBooks());
+      dispatch(fetchUserBorrowedTickets());
     }
 }, [isAuthenticated]);
 

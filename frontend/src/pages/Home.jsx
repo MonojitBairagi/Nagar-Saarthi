@@ -6,9 +6,10 @@ import { Navigate } from "react-router-dom";
 import Sidebar from "../layout/Sidebar";
 import UserDashboard from "../components/UserDashboard";
 import AdminDashboard from "../components/AdminDashboard";
-import BookManagement from "../components/BookManagement";
+import TicketManagement from "../components/TicketManagement";
 import Catalog from "../components/Catalog";
-import MyBorrowedBooks from "../components/MyBorrowedBooks";
+import MyBorrowedTickets from "../components/MyBorrowedTickets";
+import MyTickets from "../components/MyTickets";
 import Users from "../components/Users";
 
 const Home = () => {
@@ -73,14 +74,18 @@ const Home = () => {
                   ) : (
                     <AdminDashboard />
                   );
-                case "Books":
-                  return <BookManagement />;
+                case "Tickets":
+                  return <TicketManagement />;
                 case "Catalog":
                   return user.role === "Admin" ? <Catalog /> : <Catalog />;
                 case "Users":
                   return user.role === "Admin" ? <Users /> : null;
-                case "My Borrowed Books":
-                  return <MyBorrowedBooks />;
+                case "Staff":
+                  return user.role === "Admin" ? <Staff /> : null;
+                case "My Assigned Tasks":
+                  return user.role === "Staff" ? <MyBorrowedTickets /> : null;
+                case "My Tickets":
+                  return user.role === "User" ? <MyTickets /> : null; 
                 default:
                   return user?.role === "User" ? (
                     <UserDashboard />

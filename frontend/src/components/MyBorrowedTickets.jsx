@@ -127,27 +127,27 @@
 import React, { useEffect, useState } from "react";
 import { BookA } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
-import { toggleReadBookPopup } from "../store/slices/popUpSlice";
-import { fetchUserBorrowedBooks } from "../store/slices/borrowSlice";
-import ReadBookPopup from "../popups/ReadBookPopup";
+import { toggleReadTicketPopup } from "../store/slices/popUpSlice";
+import { fetchUserBorrowedTickets } from "../store/slices/borrowSlice";
+import ReadTicketPopup from "../popups/ReadTicketPopup";
 import Header from "../layout/Header";
 
-const MyBorrowedBooks = () => {
+const MyBorrowedTickets = () => {
   const dispatch = useDispatch();
 
-  const { userBorrowedBooks } = useSelector((state) => state.borrow);
-  const { readBookPopup } = useSelector((state) => state.popup);
+  const { userBorrowedTickets } = useSelector((state) => state.borrow);
+  const { readTicketPopup } = useSelector((state) => state.popup);
 
-  const [readBook, setReadBook] = useState({});
+  const [readTicket, setReadTicket] = useState({});
   const openReadPopup = (id) => {
-    const book = userBorrowedBooks.find((book) => book._id === id); // ✅ fixed: fetch directly from tickets
-    setReadBook(book);
-    dispatch(toggleReadBookPopup());
+    const ticket = userBorrowedTickets.find((ticket) => ticket._id === id); // ✅ fixed: fetch directly from tickets
+    setReadTicket(ticket);
+    dispatch(toggleReadTicketPopup());
   };
 
   // ✅ Fetch tickets on mount
   useEffect(() => {
-    dispatch(fetchUserBorrowedBooks());
+    dispatch(fetchUserBorrowedTickets());
   }, [dispatch]);
 
   const formatDate = (timeStamp) => {
@@ -167,10 +167,10 @@ const MyBorrowedBooks = () => {
   const [filter, setFilter] = useState("resolved"); // ✅ renamed for tickets
 
   // ✅ Filter tickets by status
-  const resolvedTickets = userBorrowedBooks?.filter(
+  const resolvedTickets = userBorrowedTickets?.filter(
     (ticket) => ticket.status === "RESOLVED"
   );
-  const unresolvedTickets = userBorrowedBooks?.filter(
+  const unresolvedTickets = userBorrowedTickets?.filter(
     (ticket) => ticket.status !== "RESOLVED"
   );
   const ticketsToDisplay =
@@ -232,7 +232,7 @@ const MyBorrowedBooks = () => {
                     className={(index + 1) % 2 === 0 ? "bg-[#f1f5f9]" : ""}
                   >
                     <td className="px-4 py-2">{index + 1}</td>
-                    <td className="px-4 py-2">{ticket.bookTitle}</td>
+                    <td className="px-4 py-2">{ticket.ticketTitle}</td>
                     <td className="px-4 py-2">{formatDate(ticket.createdAt)}</td>
                     <td className="px-4 py-2">{formatDate(ticket.dueDate)}</td>
                     <td className="px-4 py-2">
@@ -260,9 +260,9 @@ const MyBorrowedBooks = () => {
         )}
       </main>
 
-      {readBookPopup && <ReadBookPopup book={readBook} />}
+      {readTicketPopup && <ReadTicketPopup ticket={readTicket} />}
     </>
   );
 };
 
-export default MyBorrowedBooks;
+export default MyBorrowedTickets;

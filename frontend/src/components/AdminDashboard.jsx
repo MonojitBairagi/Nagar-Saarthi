@@ -199,14 +199,14 @@ ChartJS.register(
 const AdminDashboard = () => {
   const { user } = useSelector(state => state.auth);
   const { users } = useSelector(state => state.user);
-  const { books } = useSelector(state => state.book);
-  const { allBorrowedBooks } = useSelector(state => state.borrow);
+  const { tickets } = useSelector(state => state.ticket);
+  const { allBorrowedTickets } = useSelector(state => state.borrow);
 
   const [totalUsers, setTotalUsers] = useState(0);
   const [totalAdmins, setTotalAdmins] = useState(0);
-  const [totalBooks, setTotalBooks] = useState((books && books.length) || 0);
-  const [totalBorrowedBooks, setTotalBorrowedBooks] = useState(0);
-  const [totalReturnedBooks, setTotalReturnedBooks] = useState(0);
+  const [totalTickets, setTotalTickets] = useState((tickets && tickets.length) || 0);
+  const [totalBorrowedTickets, setTotalBorrowedTickets] = useState(0);
+  const [totalReturnedTickets, setTotalReturnedTickets] = useState(0);
 
   useEffect(() => {
     const numberOfUsers = users.filter(user => user.role === "User");
@@ -214,21 +214,21 @@ const AdminDashboard = () => {
     setTotalUsers(numberOfUsers.length);
     setTotalAdmins(numberOfAdmins.length);
 
-    const numberOfTotalBorrowedBooks = allBorrowedBooks.filter(
-      book => book.returnDate === null
+    const numberOfTotalBorrowedTickets = allBorrowedTickets.filter(
+      ticket => ticket.returnDate === null
     );
-    const numberOfTotalReturnedBooks = allBorrowedBooks.filter(
-      book => book.returnDate !== null
+    const numberOfTotalReturnedTickets = allBorrowedTickets.filter(
+      ticket => ticket.returnDate !== null
     );
-    setTotalBorrowedBooks(numberOfTotalBorrowedBooks.length);
-    setTotalReturnedBooks(numberOfTotalReturnedBooks.length);
-  }, [users, allBorrowedBooks]);
+    setTotalBorrowedTickets(numberOfTotalBorrowedTickets.length);
+    setTotalReturnedTickets(numberOfTotalReturnedTcikets.length);
+  }, [users, allBorrowedTickets]);
 
   const data = {
-    labels: ["Total Borrowed Books", "Total Returned Books"],
+    labels: ["Total Borrowed Tickets", "Total Returned Tickets"],
     datasets: [
       {
-        data: [totalBorrowedBooks, totalReturnedBooks],
+        data: [totalBorrowedTickets, totalReturnedTickets],
         backgroundColor: ["#003366", "#001F3F"], // ✅ Pie colors updated
         hoverOffset: 4,
       },
@@ -251,11 +251,11 @@ const AdminDashboard = () => {
               <div className="flex flex-col gap-3 text-[#003366]"> {/* ✅ Text color updated */}
                 <p className="flex items-center gap-3">
                   <span className="w-3 h-3 rounded-full bg-[#003366]"></span> {/* ✅ Legend color */}
-                  <span>Total Borrowed Books</span>
+                  <span>Total Borrowed Tickets</span>
                 </p>
                 <p className="flex items-center gap-3">
                   <span className="w-3 h-3 rounded-full bg-[#001F3F]"></span> {/* ✅ Legend color */}
-                  <span>Total Returned Books</span>
+                  <span>Total Returned Tickets</span>
                 </p>
               </div>
             </div>
@@ -284,8 +284,8 @@ const AdminDashboard = () => {
                   </span>
                   <span className="w-[2px] bg-[#001F3F] h-20 lg:h-full"></span>
                   <div className="flex flex-col items-center gap-2">
-                    <h4 className="font-black text-3xl">{totalBooks}</h4>
-                    <p className="font-light text-sm">Total Book Count</p>
+                    <h4 className="font-black text-3xl">{totalTickets}</h4>
+                    <p className="font-light text-sm">Total Ticket Count</p>
                   </div>
                 </div>
 
