@@ -10,7 +10,7 @@ import assignRouter from "./routes/assignRouter.js"
 import userRouter from "./routes/userRouter.js"
 import expressFileupload from "express-fileupload"
 import { removeUnverifiedAccounts } from "./services/removeUnverifiedAccounts.js";
-
+import heatMapRouter from "./routes/heapmapRouter.js";
 export const app = express();
 
 
@@ -38,6 +38,7 @@ app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/ticket", ticketRouter);
 app.use("/api/v1/assign", assignRouter);
 app.use("/api/v1/user", userRouter);
+app.use("/api/v1/heatmap",heatMapRouter);
 
 removeUnverifiedAccounts();
 connectDB();
