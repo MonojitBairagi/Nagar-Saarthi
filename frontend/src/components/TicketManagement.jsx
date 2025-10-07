@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { toggleAddTicketPopup, toggleReadTicketPopup, toggleRecordTicketPopup } from "../store/slices/popUpSlice";
 import { toast } from "react-toastify";
 import { fetchAllTickets, resetTicketSlice, updateTicketStatus} from "../store/slices/ticketSlice";
-import { fetchAllBorrowedTickets, resetBorrowSlice } from "../store/slices/borrowSlice";
+import { fetchAllAssignedTickets, resetAssignSlice } from "../store/slices/assignSlice";
 import Header from "../layout/Header";
 import AddTicketPopup from "../popups/AddTicketPopup";
 import ReadTicketPopup from "../popups/ReadTicketPopup";
@@ -16,7 +16,7 @@ const TicketManagement = () => {
   const { loading, error, message, tickets } = useSelector(state => state.ticket);
   const { isAuthenticated, user } = useSelector(state => state.auth);
   const { addTicketPopup, readTicketPopup, recordTicketPopup } = useSelector((state) => state.popup);
-  const { loading: borrowSliceLoading, error: borrowSliceError, message: borrowSliceMessage } = useSelector((state) => state.borrow);
+  const { loading: assignSliceLoading, error: assignSliceError, message: assignSliceMessage } = useSelector((state) => state.assign);
 
   const [readTicket, setReadTicket] = useState({});
   const openReadPopup = (id) => {
@@ -25,10 +25,10 @@ const TicketManagement = () => {
     dispatch(toggleReadTicketPopup());
   };
 
-  const [borrowTicketId, setBorrowTicketId] = useState("");
+  const [assignTicketId, setAssignTicketId] = useState("");
   const openRecordTicketPopup = (ticketId) => {
     console.log("Ticket ID passed:", ticketId);
-    setBorrowTicketId(ticketId);
+    setAssignTicketId(ticketId);
     dispatch(toggleRecordTicketPopup());
   };
 
@@ -42,19 +42,19 @@ const TicketManagement = () => {
 };
 
   useEffect(() => {
-    if (message || borrowSliceMessage) {
-      toast.success(message || borrowSliceMessage);
+    if (message || assignSliceMessage) {
+      toast.success(message || assignSliceMessage);
       dispatch(fetchAllTickets());
-      dispatch(fetchAllBorrowedTickets());
-      dispatch(resetBorrowSlice());
-      dispatch(resetBookSlice());
-    }
-    if (error || borrowSliceError) {
-      toast.error(error || borrowSliceError);
+      dispatch(fetchAllAssignedTickets());
+      dispatch(resetAssignSlice());
       dispatch(resetTicketSlice());
-      dispatch(resetBorrowSlice());
     }
-  }, [dispatch, message, error, loading, borrowSliceError, borrowSliceLoading, borrowSliceMessage]);
+    if (error || assignSliceError) {
+      toast.error(error || assignSliceError);
+      dispatch(resetTicketSlice());
+      dispatch(resetAssignSlice());
+    }
+  }, [dispatch, message, error, loading, assignSliceError, assignSliceLoading, assignSliceMessage]);
 
   const [searchedKeyword, setSearchedKeyword] = useState("");
   const handleSearch = (e) => {
@@ -62,7 +62,9 @@ const TicketManagement = () => {
   };
 
   const searchedTickets = tickets.filter(ticket =>
-    ticket.title.toLowerCase().includes(searchedKeyword)
+    ticket.issue.toLowerCase().includes(searchedKeyword) ||
+    ticket.location.toLowerCase().includes(searchedKeyword) ||
+    ticket.addedDate.toLowerCase().includes(searchedKeyword)
   );
 
   return <>
@@ -74,7 +76,7 @@ const TicketManagement = () => {
         <h2 className="text-xl font-medium md:text-2xl md:font-semibold">{user && user.role === "Admin" ? "Ticket Management" : "Tickets"}</h2>
         <div className="flex flex-col lg:flex-row space-y-4 lg:space-y-0 lg:space-x-4 ">
           {
-            isAuthenticated && (
+            isAuthenticated && user.role == "User" && (
               <button className="relative pl-14 w-full sm:w-52 flex gap-4 justify-center items-center py-2 px-4 bg-[#001F3F] text-white rounded-md hover:bg-[#003366]" onClick={() => dispatch(toggleAddTicketPopup())}>
                 <span className="bg-white flex justify-center items-center overflow-hidden rounded-full text-black w-[25px] h-[25px] text-[27px] absolute left-5">+</span>
                 Generate Ticket
@@ -113,12 +115,12 @@ const TicketManagement = () => {
           } hover:bg-[#f0f8ff]`}
         >
           <td className="px-4 py-2">{index + 1}</td>
-          <td className="px-4 py-2">{ticket.title}</td>
-          <td className="px-4 py-2">{ticket.author}</td>
+          <td className="px-4 py-2">{ticket.issue}</td>
+          <td className="px-4 py-2">{ticket.location}</td>
           <td className="px-4 py-2">{ticket.addedDate}</td>
           <td className="px-4 py-2">
             {ticket.ticketImage ? (
-            <img src={ticket.ticketImage} alt={ticket.title} className="w-16 h-16 object-cover rounded-md"/>
+            <img src={ticket.ticketImage} alt={ticket.issue} className="w-16 h-16 object-cover rounded-md"/>
             ) : (
             "No Image"
             )}
@@ -170,7 +172,7 @@ const TicketManagement = () => {
 
     {addTicketPopup && <AddTicketPopup />}
     {readTicketPopup && <ReadTicketPopup ticket={readTicket} />}
-    {recordTicketPopup && <RecordTicketPopup ticketId={borrowTicketId} />}
+    {recordTicketPopup && <RecordTicketPopup ticketId={assignTicketId} />}
   </>;
 };
 

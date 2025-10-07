@@ -1,6 +1,5 @@
 import React, { useEffect } from "react";
-import logo_with_title from "../assets/logo-with-title.png";
-import logo_gm from "../assets/gm-with-title2.png";
+import logo from "../assets/logo.png";
 import logoutIcon from "../assets/logout.png";
 import dashboardIcon from "../assets/element.png";
 import bookIcon from "../assets/book.png";
@@ -46,7 +45,7 @@ const SideBar = ({ isSideBarOpen, setIsSideBarOpen, setSelectedComponent }) => {
         style={{ position: "fixed" }}
       >
         <div className="px-6 py-6 border-b border-white/20"> {/* [style-modified: lighter border] */}
-          <img src={logo_gm} alt="logo" />
+          <img src={logo} alt="logo" />
         </div>
 
         <nav className="flex-1 px-6 space-y-3 mt-4">
@@ -94,9 +93,9 @@ const SideBar = ({ isSideBarOpen, setIsSideBarOpen, setSelectedComponent }) => {
           )}
 
           {isAuthenticated && user?.role === "Staff" && (
-            <button onClick={() => setSelectedComponent("My Assigned Tasks")} className="w-full py-2 font-semibold rounded-lg hover:bg-[#003366] flex items-center space-x-3 transition text-white"> {/* [style-modified] */}
+            <button onClick={() => setSelectedComponent("My Assigned Tickets")} className="w-full py-2 font-semibold rounded-lg hover:bg-[#003366] flex items-center space-x-3 transition text-white"> {/* [style-modified] */}
               <img src={catalogIcon} alt="icon" className="w-5 h-5" />
-              <span>My Assigned Tasks</span>
+              <span>My Assigned Tickets</span>
             </button>
           )}
 

@@ -21,7 +21,7 @@ const ticketSlice = createSlice({
         },
         fetchTicketsSuccess(state, action) {
             state.loading = false;
-            state.books = action.payload;
+            state.tickets = action.payload;
         },
         fetchTicketsFailed(state, action) {
             state.loading = false;
@@ -94,24 +94,24 @@ export const resetTicketSlice = ()=>(dispatch)=>{
     dispatch(ticketSlice.actions.resetTicketSlice());
 };
 
-// 2️⃣ Add the async thunk for updating status
 export const updateTicketStatus = ({ ticketId, status }) => async (dispatch) => {
-    dispatch(ticketSlice.actions.updateTicketStatusRequest());
-    try {
-        const res = await axios.put(
-            `${API_BASE}/api/v1/ticket/admin/update-status/${ticketId}`,
-            { status },
-            { withCredentials: true }
-        );
-        dispatch(ticketSlice.actions.updateTicketStatusSuccess(res.data.message));
-    } catch (err) {
-        dispatch(
-            ticketSlice.actions.updateTicketStatusFailed(
-                err.response?.data?.message || "Failed to update status"
-            )
-        );
-    }
+  dispatch(ticketSlice.actions.updateTicketStatusRequest());
+  try {
+    const res = await axios.put(
+      `${API_BASE}/api/v1/ticket/update-status/${ticketId}`,
+      { status },
+      { withCredentials: true }
+    );
+    dispatch(ticketSlice.actions.updateTicketStatusSuccess(res.data.message));
+  } catch (err) {
+    dispatch(
+      ticketSlice.actions.updateTicketStatusFailed(
+        err.response?.data?.message || "Failed to update status"
+      )
+    );
+  }
 };
+
 
 
 export const fetchMyTickets = () => async (dispatch) => {

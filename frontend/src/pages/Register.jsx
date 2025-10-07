@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import logo from "../assets/logo.png";
 import { Link, Navigate } from 'react-router-dom';
-import logo_with_title from "../assets/logo-with-title.png";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { resetAuthSlice, register } from "../store/slices/authSlice";
@@ -45,7 +44,7 @@ const Register = () => {
       <div className="hidden md:flex flex-col justify-center items-center w-1/2 bg-gray-100 text-center p-8">
         <img src={logo} alt="logo" className="mb-12 h-[250px] w-[250px]" />
         <h2 className="text-2xl font-bold text-[#001F3F]">Already have an account?</h2>
-        <p className="text-gray-600 mt-2 mb-6">Log in to continue exploring the library.</p>
+        <p className="text-gray-600 mt-2 mb-6">Log in to enter your citizen portal.</p>
         <Link to="/login" className="px-6 py-2 border-2 border-[#001F3F] rounded-md text-[#001F3F] font-semibold hover:bg-[#001F3F] hover:text-white transition">
           Sign In
         </Link>
@@ -58,7 +57,7 @@ const Register = () => {
             <img src={logo} alt="logo" className="h-[250px] w-[250px]" />
           </div>
           <h2 className="text-2xl font-bold text-center text-[#001F3F]">Create Your Account</h2>
-          <p className="text-sm text-gray-600 text-center mb-6">Sign up to borrow books and set goals.</p>
+          <p className="text-sm text-gray-600 text-center mb-6">Sign up to access your citizen portal.</p>
 
           <form onSubmit={handleRegister}>
             <div className="mb-4">

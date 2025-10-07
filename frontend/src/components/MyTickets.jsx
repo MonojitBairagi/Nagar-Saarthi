@@ -60,7 +60,7 @@ const MyTickets = () => {
             <thead>
               <tr className="bg-[#003366] text-white">
                 <th className="px-4 py-2 text-left">ID</th>
-                <th className="px-4 py-2 text-left">Title</th>
+                <th className="px-4 py-2 text-left">Issue</th>
                 <th className="px-4 py-2 text-left">Status</th>
                 <th className="px-4 py-2 text-left">Created</th>
                 <th className="px-4 py-2 text-left">Assigned To</th>
@@ -70,7 +70,7 @@ const MyTickets = () => {
               {ticketsToDisplay.map((ticket, idx) => (
                 <tr key={idx} className={idx % 2 === 0 ? "bg-[#f1f5f9]" : ""}>
                   <td className="px-4 py-2">{idx + 1}</td>
-                  <td className="px-4 py-2">{ticket.title}</td>
+                  <td className="px-4 py-2">{ticket.issue}</td>
                   <td className="px-4 py-2">{ticket.status}</td>
                   <td className="px-4 py-2">{formatDate(ticket.createdAt)}</td>
                   <td className="px-4 py-2">{ticket.assignedTo ? "Assigned" : "Pending"}</td>

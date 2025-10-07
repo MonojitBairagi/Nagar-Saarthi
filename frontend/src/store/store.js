@@ -3,7 +3,7 @@ import authReducer from "./slices/authSlice"; // adjust path if needed
 import popupReducer from "./slices/popUpSlice";
 import userReducer from "./slices/userSlice";
 import ticketReducer from "./slices/ticketSlice";
-import borrowReducer from "./slices/borrowSlice";
+import assignReducer from "./slices/assignSlice";
 
 
 export const store = configureStore({
@@ -12,6 +12,6 @@ export const store = configureStore({
     popup: popupReducer,
     user: userReducer,
     ticket: ticketReducer,
-    borrow: borrowReducer
+    assign: assignReducer
   },
 });

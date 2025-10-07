@@ -25,21 +25,21 @@ const ReadTicketPopup = ({ ticket }) => {
           <div>
             <label className="block font-semibold">Location</label>
             <p className="border-2 border-[#001F3F] px-4 py-2 bg-[#F0F4F8] rounded-md">
-              {book?.location}
+              {ticket?.location}
             </p>
           </div>
 
           <div>
             <label className="block font-semibold">Issue</label>
             <p className="border-2 border-[#001F3F] px-4 py-2 bg-[#F0F4F8] rounded-md">
-              {book?.issue}
+              {ticket?.issue}
             </p>
           </div>
 
           <div>
             <label className="block font-semibold">Description</label>
             <p className="border-2 border-[#001F3F] px-4 py-2 bg-[#F0F4F8] rounded-md">
-              {book?.description}
+              {ticket?.description}
             </p>
           </div>
         </div>
