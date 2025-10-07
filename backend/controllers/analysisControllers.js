@@ -39,7 +39,7 @@ export const monthlyAnalysis= async (req, res) => {
 }
 
 export const pdfDownload=async (req, res) => {
-  try {
+ try {
     const { month, year } = req.query;
     const monthInt = parseInt(month);
     const yearInt = parseInt(year);
@@ -65,11 +65,11 @@ export const pdfDownload=async (req, res) => {
       { $sort: { _id: 1 } },
     ]);
 
-    const doc = new PDFDocument({ size: "A4", margin: 50 });
+    const doc = new PDFDocument({ size: "A4", margin: 40 });
     let buffers = [];
     doc.on("data", buffers.push.bind(buffers));
     doc.on("end", () => {
-      let pdfData = Buffer.concat(buffers);
+      const pdfData = Buffer.concat(buffers);
       res
         .writeHead(200, {
           "Content-Length": Buffer.byteLength(pdfData),
@@ -79,25 +79,64 @@ export const pdfDownload=async (req, res) => {
         .end(pdfData);
     });
 
-    doc.fontSize(20).text(`Monthly Complaint Analysis - ${month}/${year}`, { align: "center" });
-    doc.moveDown();
+    // Title
+    doc.fontSize(18).font("Helvetica-Bold").text(`Monthly Complaint Analysis - ${month}/${year}`, {
+      align: "center",
+    });
+    doc.moveDown(1.5);
 
-    // Table header
-    doc.fontSize(12);
-    doc.text("Locality", 50, doc.y, { continued: true, width: 120 });
-    doc.text("Total", 170, doc.y, { continued: true, width: 50 });
-    doc.text("Open", 220, doc.y, { continued: true, width: 50 });
-    doc.text("In Progress", 270, doc.y, { continued: true, width: 70 });
-    doc.text("Resolved", 340, doc.y, { width: 60 });
-    doc.moveDown();
+    // Column setup
+    const startX = 50;
+    const startY = doc.y;
+    const rowHeight = 25;
 
-    stats.forEach((stat) => {
-      doc.text(stat._id, 50, doc.y, { continued: true, width: 120 });
-      doc.text(stat.total.toString(), 170, doc.y, { continued: true, width: 50 });
-      doc.text(stat.open_count.toString(), 220, doc.y, { continued: true, width: 50 });
-      doc.text(stat.inprogress_count.toString(), 270, doc.y, { continued: true, width: 70 });
-      doc.text(stat.resolved_count.toString(), 340, doc.y, { width: 60 });
-      doc.moveDown();
+    const columns = [
+      { label: "Locality", key: "_id", width: 160 },
+      { label: "Total", key: "total", width: 70 },
+      { label: "Open", key: "open_count", width: 80 },
+      { label: "In Progress", key: "inprogress_count", width: 100 },
+      { label: "Resolved", key: "resolved_count", width: 100 },
+    ];
+
+    // Header row background
+    doc.rect(startX - 5, startY - 5, 500, rowHeight).fill("#f2f2f2").stroke();
+
+    // Header text
+    doc.fillColor("#000").font("Helvetica-Bold").fontSize(12);
+    let x = startX;
+    columns.forEach((col) => {
+      doc.text(col.label, x, startY, { width: col.width, align: "center" });
+      x += col.width;
+    });
+
+    doc.moveDown();
+    let y = startY + rowHeight;
+
+    // Data rows
+    doc.font("Helvetica").fontSize(11);
+    stats.forEach((row, i) => {
+      // Alternate row shading
+      if (i % 2 === 0) {
+        doc.rect(startX - 5, y - 5, 500, rowHeight).fill("#fafafa").stroke();
+      }
+
+      // Draw row text
+      let xPos = startX;
+      columns.forEach((col) => {
+        doc.fillColor("#000").text(String(row[col.key] ?? ""), xPos, y, {
+          width: col.width,
+          align: "center",
+        });
+        xPos += col.width;
+      });
+
+      y += rowHeight;
+
+      // Page break
+      if (y > 750) {
+        doc.addPage();
+        y = 50;
+      }
     });
 
     doc.end();
