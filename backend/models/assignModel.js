@@ -16,10 +16,6 @@ const assignSchema = new mongoose.Schema({
       required: true,
     },
   },
-  // price: {
-  //   type: Number,
-  //   required: true,
-  // },
   ticket: {
     
       type: mongoose.Schema.Types.ObjectId,
@@ -37,13 +33,8 @@ const assignSchema = new mongoose.Schema({
   },
 completeDate:{
     type: Date,
-    //required:true
     default: null,
     },
-  // notified:{
-  //   type:Boolean,
-  //   default:false
-  // },
 
 
   
