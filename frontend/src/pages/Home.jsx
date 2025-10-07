@@ -12,6 +12,7 @@ import MyAssignedTickets from "../components/MyAssignedTickets";
 import MyTickets from "../components/MyTickets";
 import Users from "../components/Users";
 import Staff from "../components/Staff";
+import ComplaintHeatMap from "../components/ComplaintHeatMap";
 
 
 const Home = () => {
@@ -78,6 +79,8 @@ const Home = () => {
                   );
                 case "Tickets":
                   return <TicketManagement />;
+                case "HeatMap":
+                  return <ComplaintHeatMap/>;
                 case "Catalog":
                   return user.role === "Admin" ? <Catalog /> : <Catalog />;
                 case "Users":
