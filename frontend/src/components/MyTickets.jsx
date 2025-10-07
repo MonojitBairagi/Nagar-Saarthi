@@ -63,7 +63,7 @@ const MyTickets = () => {
                 <th className="px-4 py-2 text-left">Issue</th>
                 <th className="px-4 py-2 text-left">Status</th>
                 <th className="px-4 py-2 text-left">Created</th>
-                <th className="px-4 py-2 text-left">Assigned To</th>
+                {filter === "unresolved" && (<th className="px-4 py-2 text-left">Assigned To </th>)}
               </tr>
             </thead>
             <tbody>
@@ -73,7 +73,7 @@ const MyTickets = () => {
                   <td className="px-4 py-2">{ticket.issue}</td>
                   <td className="px-4 py-2">{ticket.status}</td>
                   <td className="px-4 py-2">{formatDate(ticket.createdAt)}</td>
-                  <td className="px-4 py-2">{ticket.assignedTo ? "Assigned" : "Pending"}</td>
+                  {filter === "unresolved" && (<td className="px-4 py-2">{ticket.status === "IN PROGRESS" ? "Assigned" : "Pending"}</td>)}
                 </tr>
               ))}
             </tbody>

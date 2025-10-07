@@ -113,7 +113,7 @@ const MyAssignedTickets = () => {
             }`}
             onClick={() => setFilter("nonCompleted")}
           >
-            Non-Completed Tickets
+            Pending Tickets
           </button>
         </header>
 

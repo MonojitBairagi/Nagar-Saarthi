@@ -67,6 +67,9 @@ const TicketManagement = () => {
     ticket.addedDate.toLowerCase().includes(searchedKeyword)
   );
 
+  const formatDate = (ts) => new Date(ts).toLocaleString();
+
+
   return <>
     <main className="relative flex-1 p-6 pt-28 text-[#001F3F]">
       <Header />
@@ -117,7 +120,7 @@ const TicketManagement = () => {
           <td className="px-4 py-2">{index + 1}</td>
           <td className="px-4 py-2">{ticket.issue}</td>
           <td className="px-4 py-2">{ticket.location}</td>
-          <td className="px-4 py-2">{ticket.addedDate}</td>
+          <td className="px-4 py-2">{formatDate(ticket.createdAt)}</td>
           <td className="px-4 py-2">
             {ticket.ticketImage ? (
             <img src={ticket.ticketImage} alt={ticket.issue} className="w-16 h-16 object-cover rounded-md"/>

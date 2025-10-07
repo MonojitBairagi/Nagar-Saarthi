@@ -24,7 +24,7 @@ const RecordTicketPopup = ({ ticketId }) => {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Borrower's Email"
+                placeholder="Staff's Email"
                 className="w-full px-4 py-2 border-2 border-[#001F3F] rounded-md"
                 required
               />

@@ -102,7 +102,7 @@ const UserDashboard = () => {
                   </p>
                 </div>
 
-                <img src={logo_with_title} alt="logo" className="hidden lg:block w-auto max-h-28 object-contain" />
+                <img src={logo} alt="logo" className="hidden lg:block w-auto max-h-28 object-contain" />
               </div>
             </div>
 

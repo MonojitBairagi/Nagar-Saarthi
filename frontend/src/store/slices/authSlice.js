@@ -104,6 +104,21 @@ const authSlice = createSlice({
       state.isAuthenticated = false;
     },
 
+    updatePasswordRequest(state) {
+      state.loading = true;
+      state.error = null;
+      state.message = null;
+    },
+    updatePasswordSuccess(state, action) {
+      state.loading = false;
+      state.message = action.payload.message;
+    },
+    updatePasswordFailure(state, action) {
+      state.loading = false;
+      state.error = action.payload;
+    },
+
+
     logout(state) {
       state.user = null;
       state.isAuthenticated = false;
@@ -233,7 +248,7 @@ export const getUser = () => async (dispatch) => {
 export const updatePassword = (data) => async (dispatch) => {
   dispatch(authSlice.actions.updatePasswordRequest());
   try {
-    const response = await axios.post(`${API_BASE}/api/v1/auth/update-password`, data); // Adjust URL as needed
+    const response = await axios.put(`${API_BASE}/api/v1/auth/password/update`, data); // Adjust URL as needed
     dispatch(authSlice.actions.updatePasswordSuccess(response.data));
   } catch (error) {
     dispatch(authSlice.actions.updatePasswordFailure(error.response?.data || error.message));
