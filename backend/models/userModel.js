@@ -30,18 +30,18 @@ const userSchema = new mongoose.Schema({
 
     accountVerified:{type:Boolean,default:false},
 
-    borrowTickets:[{
+    assignTickets:[{
         ticketId:{
             type:mongoose.Schema.Types.ObjectId,
-            ref:"Borrow"
+            ref:"Assign"
         },
-        returned:{
+        completed:{
             type:Boolean,
             default:false,
 
         },
-        ticketTitle:String,
-        borrowedDate:Date,
+        ticketIssue:String,
+        assignedDate:Date,
         dueDate:Date,
 
     },

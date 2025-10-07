@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { Navigate, Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import logo from "../assets/logo.png";
-import logo_with_title from "../assets/logo-with-title.png";
 import { useDispatch, useSelector } from "react-redux";
 import { login, resetAuthSlice } from "../store/slices/authSlice";
 
@@ -100,10 +99,7 @@ const Login = () => {
       <div className="hidden md:flex w-1/2 bg-[#f4f6f8] items-center justify-center px-8">
         <div className="text-center max-w-sm">
           <img src={logo} alt="Granthamitra" className="mx-auto mb-6 opacity-80 h-[250px] w-[250px]" />
-          <h3 className="text-xl font-semibold text-[#001F3F] mb-2">Manage. Borrow. Learn.</h3>
-          <p className="text-gray-600">
-            Access your digital library, track your borrowed books, and manage your goals—all in one place.
-          </p>
+          <h3 className="text-xl font-semibold text-[#001F3F] mb-2">Empowering Citizens, Enhancing Governance, Enriching Lives</h3>
         </div>
       </div>
     </div>

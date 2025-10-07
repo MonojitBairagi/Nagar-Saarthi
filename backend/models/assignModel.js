@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const borrowSchema = new mongoose.Schema({
+const assignSchema = new mongoose.Schema({
   user: {
     id: {
       type: mongoose.Schema.Types.ObjectId,
@@ -16,18 +16,18 @@ const borrowSchema = new mongoose.Schema({
       required: true,
     },
   },
-  price: {
-    type: Number,
-    required: true,
-  },
-  book: {
+  // price: {
+  //   type: Number,
+  //   required: true,
+  // },
+  ticket: {
     
       type: mongoose.Schema.Types.ObjectId,
-      ref: "Book",
+      ref: "Ticket",
       required: true,
     
   },
-  borrowDate: {
+  addedDate: {
     type: Date,
     default: Date.now,
   },
@@ -35,22 +35,18 @@ const borrowSchema = new mongoose.Schema({
     type: Date,
     required: true,
   },
-returnDate:{
+completeDate:{
     type: Date,
     //required:true
     default: null,
     },
-    fine: {
-    type: Number,
-    default: 0,
-  },
-  notified:{
-    type:Boolean,
-    default:false
-  },
+  // notified:{
+  //   type:Boolean,
+  //   default:false
+  // },
 
 
   
 }, { timestamps: true });
 
-export const Borrow = mongoose.model("Borrow", borrowSchema);
+export const Assign = mongoose.model("Assign", assignSchema);

@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
-import logo from "../assets/gm-with-title.png";
-import logo_with_title from "../assets/logo-with-title.png";
+import logo from "../assets/logo.png";
 import { useDispatch, useSelector } from "react-redux";
 import { otpVerification, resetAuthSlice } from "../store/slices/authSlice";
 import { toast } from "react-toastify";

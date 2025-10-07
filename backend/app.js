@@ -6,10 +6,9 @@ import { connectDB } from "./database/db.js";
 import { errorMiddleware } from "./middlewares/errorMiddleware.js";
 import authRouter from "./routes/authRouter.js";
 import ticketRouter from "./routes/ticketRouter.js"
-import borrowRouter from "./routes/borrowRouter.js"
+import assignRouter from "./routes/assignRouter.js"
 import userRouter from "./routes/userRouter.js"
 import expressFileupload from "express-fileupload"
-import { notifyUsers } from "./services/notifyUsers.js";
 import { removeUnverifiedAccounts } from "./services/removeUnverifiedAccounts.js";
 
 export const app = express();
@@ -37,10 +36,9 @@ app.use(expressFileupload({
 
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/ticket", ticketRouter);
-app.use("/api/v1/borrow", borrowRouter);
+app.use("/api/v1/assign", assignRouter);
 app.use("/api/v1/user", userRouter);
 
-notifyUsers();
 removeUnverifiedAccounts();
 connectDB();
 

@@ -8,9 +8,11 @@ import UserDashboard from "../components/UserDashboard";
 import AdminDashboard from "../components/AdminDashboard";
 import TicketManagement from "../components/TicketManagement";
 import Catalog from "../components/Catalog";
-import MyBorrowedTickets from "../components/MyBorrowedTickets";
+import MyAssignedTickets from "../components/MyAssignedTickets";
 import MyTickets from "../components/MyTickets";
 import Users from "../components/Users";
+import Staff from "../components/Staff";
+
 
 const Home = () => {
   const [isSideBarOpen, setIsSideBarOpen] = useState(false);
@@ -69,10 +71,10 @@ const Home = () => {
             (() => {
               switch (selectedComponent) {
                 case "Dashboard":
-                  return user?.role === "User" ? (
-                    <UserDashboard />
-                  ) : (
+                  return user?.role === "Admin" ? (
                     <AdminDashboard />
+                  ) : (
+                    <UserDashboard />
                   );
                 case "Tickets":
                   return <TicketManagement />;
@@ -82,8 +84,8 @@ const Home = () => {
                   return user.role === "Admin" ? <Users /> : null;
                 case "Staff":
                   return user.role === "Admin" ? <Staff /> : null;
-                case "My Assigned Tasks":
-                  return user.role === "Staff" ? <MyBorrowedTickets /> : null;
+                case "My Assigned Tickets":
+                  return user.role === "Staff" ? <MyAssignedTickets /> : null;
                 case "My Tickets":
                   return user.role === "User" ? <MyTickets /> : null; 
                 default:

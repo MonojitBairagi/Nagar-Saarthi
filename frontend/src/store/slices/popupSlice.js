@@ -1,7 +1,5 @@
 import {createSlice} from "@reduxjs/toolkit"
 
-
-
 const popupSlice = createSlice({
     name: "popup",
     initialState: {
@@ -9,7 +7,7 @@ const popupSlice = createSlice({
         addTicketPopup: false,
         readTicketPopup: false,
         recordTicketPopup: false,
-        returnTicketPopup: false,
+        completeTicketPopup: false,
         addNewAdminPopup: false,
     },
     reducers: {
@@ -28,15 +26,15 @@ const popupSlice = createSlice({
         toggleAddNewAdminPopup(state){
             state.addNewAdminPopup = !state.addNewAdminPopup;
         },
-        toggleReturnTicketPopup(state){
-            state.returnTicketPopup = !state.returnTicketPopup;
+        toggleCompleteTicketPopup(state){
+            state.completeTicketPopup = !state.completeTicketPopup;
         },
         closeAllPopup(state){
             state.addTicketPopup = false;
             state.addNewAdminPopup = false;
             state.readTicketPopup = false;
             state.recordTicketPopup = false;
-            state.returnTicketPopup = false;
+            state.completeTicketPopup = false;
             state.settingPopup = false;
         },
     },
@@ -48,7 +46,7 @@ export const {
     toggleAddNewAdminPopup,
     toggleReadTicketPopup,
     toggleRecordTicketPopup,
-    toggleReturnTicketPopup,
+    toggleCompleteTicketPopup,
     toggleSettingPopup
 } = popupSlice.actions;
 

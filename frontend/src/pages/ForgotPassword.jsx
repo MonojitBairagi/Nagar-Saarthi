@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
-import logo from "../assets/gm-with-title.png";
-import logo_with_title from "../assets/gm-with-title2.png";
+import logo from "../assets/logo.png";
 import { useDispatch, useSelector } from "react-redux";
 import { Navigate, Link } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -36,9 +35,9 @@ const ForgotPassword = () => {
     <div className="flex min-h-screen">
       {/* LEFT SECTION */}
       <div className="hidden md:flex w-1/2 bg-[#001F3F] text-white flex-col items-center justify-center px-8 py-12">
-        <img src={logo_with_title} alt="logo" className="mb-12 h-[250px] w-[250px]" />
+        <img src={logo} alt="logo" className="mb-12 h-[250px] w-[250px]" />
         <h3 className="text-xl text-center max-w-md leading-8">
-          “Access your digital library, track your borrowed books, and manage your goals—all in one place.”
+          Empowering Citizens, Enhancing Governance, Enriching Lives
         </h3>
       </div>
 
