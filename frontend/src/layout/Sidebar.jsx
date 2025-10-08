@@ -67,6 +67,10 @@ const SideBar = ({ isSideBarOpen, setIsSideBarOpen, setSelectedComponent }) => {
             <img src={bookIcon} alt="icon" className="w-5 h-5" />
             <span>Monthly Analysis</span>
           </button>
+          <button onClick={() => setSelectedComponent("Theme")} className="w-full py-2 font-semibold rounded-lg hover:bg-[#003366] flex items-center space-x-3 transition text-white"> {/* [style-modified] */}
+            <img src={bookIcon} alt="icon" className="w-5 h-5" />
+            <span>Theme</span>
+          </button>
 
           
 

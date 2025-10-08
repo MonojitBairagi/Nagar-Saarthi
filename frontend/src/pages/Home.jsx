@@ -15,7 +15,7 @@ import Staff from "../components/Staff";
 import ComplaintHeatMap from "../components/ComplaintHeatMap";
 import MonthlyAnalysis from "../components/MonthlyAnalysis";
 
-
+import ThemePage from "../components/ThemePage";
 const Home = () => {
   const [isSideBarOpen, setIsSideBarOpen] = useState(false);
   const [selectedComponent, setSelectedComponent] = useState("");
@@ -84,6 +84,8 @@ const Home = () => {
                   return <ComplaintHeatMap/>;
                 case "Analysis":
                   return <MonthlyAnalysis/>;
+                case "Theme":
+                  return <ThemePage/>;
                 case "Catalog":
                   return user.role === "Admin" ? <Catalog /> : <Catalog />;
                 case "Users":

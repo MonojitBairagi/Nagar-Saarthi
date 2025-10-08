@@ -17,53 +17,46 @@ const Staff = () => {
   };
 
   return (
-    <main className="relative flex-1 p-6 pt-28 text-[#001F3F]">
+    <main className="relative flex-1 p-6 pt-28">
       <Header />
 
+      {/* Header */}
       <header className="flex flex-col gap-3 md:flex-row md:justify-between md:items-center">
-        <h2 className="text-xl font-medium md:text-2xl md:font-semibold">
-          Registered Staff
-        </h2>
+        <h2 className="text-xl font-semibold">Registered Staff</h2>
       </header>
 
+      {/* Staff Table */}
       {users && users.filter((u) => u.role === "Staff").length > 0 ? (
-        <div className="mt-6 overflow-auto bg-white rounded-md shadow-lg">
-          <table className="min-w-full border-collapse">
-            <thead>
-              <tr className="bg-[#001F3F] text-white">
-                <th className="px-4 py-2 text-left">ID</th>
-                <th className="px-4 py-2 text-left">Name</th>
-                <th className="px-4 py-2 text-left">Email</th>
-                <th className="px-4 py-2 text-left">Role</th>
-                <th className="px-4 py-2 text-center">No. of Complaints Assigned</th>
-                <th className="px-4 py-2 text-center">Registered On</th>
+        <div className="mt-6 overflow-auto bg-white rounded-lg shadow-lg">
+          <table className="table table-zebra table-compact w-full">
+            <thead className="bg-primary text-primary-content">
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th className="text-center">No. of Complaints Assigned</th>
+                <th className="text-center">Registered On</th>
               </tr>
             </thead>
             <tbody>
               {users
                 .filter((u) => u.role === "Staff")
                 .map((user, index) => (
-                  <tr
-                    key={user._id}
-                    className={(index + 1) % 2 === 0 ? "bg-[#F0F8FF]" : "bg-white"}
-                  >
-                    <td className="px-4 py-2">{index + 1}</td>
-                    <td className="px-4 py-2">{user.name}</td>
-                    <td className="px-4 py-2">{user.email}</td>
-                    <td className="px-4 py-2">{user.role}</td>
-                    <td className="px-4 py-2 text-center">
-                      {user?.assignTickets.length}
-                    </td>
-                    <td className="px-4 py-2 text-center">
-                      {formatDate(user.createdAt)}
-                    </td>
+                  <tr key={user._id}>
+                    <th>{index + 1}</th>
+                    <td>{user.name}</td>
+                    <td>{user.email}</td>
+                    <td>{user.role}</td>
+                    <td className="text-center">{user?.assignTickets?.length || 0}</td>
+                    <td className="text-center">{formatDate(user.createdAt)}</td>
                   </tr>
                 ))}
             </tbody>
           </table>
         </div>
       ) : (
-        <h3 className="text-3xl mt-5 font-medium">
+        <h3 className="text-3xl mt-5 font-medium text-center">
           No registered staff found.
         </h3>
       )}
@@ -72,5 +65,3 @@ const Staff = () => {
 };
 
 export default Staff;
-
-

@@ -13,8 +13,10 @@ import { getUser } from "./store/slices/authSlice";
 import { fetchAllUsers } from "./store/slices/userSlice";
 import { fetchAllAssignedTickets, fetchUserAssignedTickets } from "./store/slices/assignSlice";
 import { fetchAllTickets } from "./store/slices/ticketSlice";
-
+import { UseAppContext } from "../context/AppContext";
+import LoginSuccess from "./pages/LoginSuccess";
 const App = () => {
+  const {theme}=UseAppContext()
   const { user, isAuthenticated } = useSelector(state => state.auth);
   const dispatch = useDispatch();
   useEffect(()=>{
@@ -30,6 +32,7 @@ const App = () => {
 }, [isAuthenticated]);
 
   return (
+    <div data-theme={theme}>
   <Router>
     <Routes>
       <Route path="/" element={isAuthenticated ? <Home /> : <Navigate to="/login" />} />
@@ -39,10 +42,13 @@ const App = () => {
       <Route path="/otp-verififcation/:email" element={<OTP />} />
       <Route path="/password/reset/:token" element={<ResetPassword />} />
       <Route path="/sidebar" element={<SideBar/>}/>
+      <Route path="/login/success" element={<LoginSuccess />} />
     </Routes>
     <ToastContainer theme="dark"/>
 
-  </Router>)
+  </Router>
+
+    </div>)
 };
 
 export default App;
