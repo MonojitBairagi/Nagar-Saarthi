@@ -53,25 +53,25 @@ const MyTickets = () => {
 
       {/* Tickets Table */}
       {ticketsToDisplay.length > 0 ? (
-        <div className="mt-6 overflow-x-auto bg-white rounded-lg shadow-lg">
-          <table className="table table-zebra table-compact w-full">
-            <thead className="bg-primary text-primary-content">
-              <tr>
-                <th>ID</th>
-                <th>Issue</th>
-                <th>Status</th>
-                <th>Created</th>
-                <th>Assigned To</th>
+        <div className="mt-6 overflow-auto bg-white rounded-md shadow-lg">
+          <table className="min-w-full border-collapse">
+            <thead>
+              <tr className="bg-[#003366] text-white">
+                <th className="px-4 py-2 text-left">ID</th>
+                <th className="px-4 py-2 text-left">Issue</th>
+                <th className="px-4 py-2 text-left">Status</th>
+                <th className="px-4 py-2 text-left">Created</th>
+                {filter === "unresolved" && (<th className="px-4 py-2 text-left">Assigned To </th>)}
               </tr>
             </thead>
             <tbody>
               {ticketsToDisplay.map((ticket, idx) => (
-                <tr key={idx}>
-                  <th>{idx + 1}</th>
-                  <td>{ticket.issue}</td>
-                  <td>{ticket.status}</td>
-                  <td>{formatDate(ticket.createdAt)}</td>
-                  <td>{ticket.assignedTo ? "Assigned" : "Pending"}</td>
+                <tr key={idx} className={idx % 2 === 0 ? "bg-[#f1f5f9]" : ""}>
+                  <td className="px-4 py-2">{idx + 1}</td>
+                  <td className="px-4 py-2">{ticket.issue}</td>
+                  <td className="px-4 py-2">{ticket.status}</td>
+                  <td className="px-4 py-2">{formatDate(ticket.createdAt)}</td>
+                  {filter === "unresolved" && (<td className="px-4 py-2">{ticket.status === "IN PROGRESS" ? "Assigned" : "Pending"}</td>)}
                 </tr>
               ))}
             </tbody>

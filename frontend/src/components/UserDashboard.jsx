@@ -34,17 +34,14 @@ ChartJS.register(
 
 const UserDashboard = () => {
   const { settingPopup } = useSelector((state) => state.popup);
-  const { userAssignedTickets } = useSelector((state) => state.assign) || {
-    userAssignedTickets: [],
-  };
+  const { userAssignedTickets = [] } = useSelector((state) => state.assign) || {};
 
   const [totalAssignedTickets, setTotalAssignedTickets] = useState(0);
   const [totalCompletedTickets, setTotalCompletedTickets] = useState(0);
 
   useEffect(() => {
-    const assigned = Array.isArray(userAssignedTickets) ? userAssignedTickets : [];
-    setTotalAssignedTickets(assigned.filter((ticket) => ticket.completed === false).length);
-    setTotalCompletedTickets(assigned.filter((ticket) => ticket.completed === true).length);
+    setTotalAssignedTickets(userAssignedTickets.filter((ticket) => ticket.completed === false).length);
+    setTotalCompletedTickets(userAssignedTickets.filter((ticket) => ticket.completed === true).length);
   }, [userAssignedTickets]);
 
   const data = {
@@ -76,6 +73,7 @@ const UserDashboard = () => {
                     </div>
                   </div>
                   <h2 className="card-title">Your Assigned Tickets</h2>
+                  <p className="text-gray-500">{totalAssignedTickets}</p>
                 </div>
               </div>
 
@@ -88,6 +86,7 @@ const UserDashboard = () => {
                     </div>
                   </div>
                   <h2 className="card-title">Your Completed Tickets</h2>
+                  <p className="text-gray-500">{totalCompletedTickets}</p>
                 </div>
               </div>
 
@@ -103,9 +102,9 @@ const UserDashboard = () => {
                 </div>
               </div>
 
-              {/* Logo Card */}
-              <div className="card bg-base-100 shadow-xl flex justify-center items-center">
-                <img src={logo_with_title} alt="logo" className="max-h-28 object-contain" />
+              {/* Logo */}
+              <div className="flex items-center justify-center">
+                <img src={logo} alt="logo" className="w-auto max-h-28 object-contain" />
               </div>
             </div>
 

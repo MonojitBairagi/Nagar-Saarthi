@@ -78,7 +78,7 @@ const MyAssignedTickets = () => {
             className={`btn btn-outline btn-wide ${filter === "nonCompleted" ? "btn-primary" : ""}`}
             onClick={() => setFilter("nonCompleted")}
           >
-            Non-Completed Tickets
+            Pending Tickets
           </button>
         </div>
 

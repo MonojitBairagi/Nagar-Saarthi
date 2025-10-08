@@ -97,7 +97,7 @@ export const getMyTickets = async (req, res) => {
   try {
     // Find books where createdBy matches the logged-in user
     const myTickets = await Ticket.find({ createdBy: req.user._id })
-      .sort({ createdAt: -1 }); // newest first
+      .sort({ createdAt: -1 }).populate("assignedTo", "name email");// newest first
 
     res.status(200).json(myTickets);
   } catch (error) {

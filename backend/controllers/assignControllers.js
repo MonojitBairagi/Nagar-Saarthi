@@ -34,7 +34,7 @@ export const recordAssignedTicket = catchAsyncErrors(async (req, res, next) => {
 
   // Update ticket status
   ticket.status = "IN PROGRESS";
-  ticket.assignedTo = req.body.assignedTo; //TO BE COMPLETED
+  ticket.assignedTo = user._id; //TO BE COMPLETED
   await ticket.save();
 
   const today = new Date();

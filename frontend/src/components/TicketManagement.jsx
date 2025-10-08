@@ -20,7 +20,7 @@ import RecordTicketPopup from "../popups/RecordTicketPopup";
 
 const TicketManagement = () => {
   const dispatch = useDispatch();
-  const { loading, error, message, tickets } = useSelector((state) => state.ticket);
+  const { loading, error, message, tickets = [] } = useSelector((state) => state.ticket);
   const { isAuthenticated, user } = useSelector((state) => state.auth);
   const { addTicketPopup, readTicketPopup, recordTicketPopup } = useSelector((state) => state.popup);
 
@@ -62,23 +62,25 @@ const TicketManagement = () => {
 
   const searchedTickets = tickets.filter(
     (ticket) =>
-      ticket.issue.toLowerCase().includes(searchedKeyword) ||
-      ticket.location.toLowerCase().includes(searchedKeyword) ||
-      ticket.addedDate.toLowerCase().includes(searchedKeyword)
+      ticket.issue?.toLowerCase().includes(searchedKeyword) ||
+      ticket.location?.toLowerCase().includes(searchedKeyword) ||
+      ticket.addedDate?.toLowerCase().includes(searchedKeyword)
   );
+
+  const formatDate = (ts) => new Date(ts).toLocaleString();
 
   return (
     <>
-      <main className="relative flex-1 p-6 pt-28 bg-base-200 min-h-screen text-[#001F3F]">
+      <main className="relative flex-1 p-6 pt-28 text-[#001F3F]">
         <Header />
 
         {/* Header */}
         <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
           <h2 className="text-2xl font-semibold">
-            {user && user.role === "Admin" ? "Ticket Management" : "Tickets"}
+            {user?.role === "Admin" ? "Ticket Management" : "Tickets"}
           </h2>
           <div className="flex flex-col lg:flex-row gap-4">
-            {isAuthenticated && user.role === "User" && (
+            {isAuthenticated && user?.role === "User" && (
               <button
                 className="btn btn-primary btn-outline"
                 onClick={() => dispatch(toggleAddTicketPopup())}
@@ -96,29 +98,36 @@ const TicketManagement = () => {
           </div>
         </div>
 
-        {/* Tickets Table */}
-        {tickets && tickets.length > 0 ? (
-          <div className="mt-6 overflow-x-auto">
-            <table className="table table-zebra w-full">
-              <thead className="bg-primary text-white">
-                <tr>
-                  <th>ID</th>
-                  <th>Issue</th>
-                  <th>Location</th>
-                  <th>Date</th>
-                  <th>Image</th>
-                  <th>Current Status</th>
-                  {isAuthenticated && user?.role === "Admin" && <th className="text-center">Assign Staff</th>}
+        {/* Table */}
+        {tickets.length > 0 ? (
+          <div className="mt-6 overflow-auto bg-white rounded-md shadow-lg">
+            <table className="min-w-full border-collapse">
+              <thead>
+                <tr className="bg-[#001F3F] text-white">
+                  <th className="px-4 py-2 text-left">ID</th>
+                  <th className="px-4 py-2 text-left">ISSUE</th>
+                  <th className="px-4 py-2 text-left">LOCATION</th>
+                  <th className="px-4 py-2 text-left">DATE</th>
+                  <th className="px-4 py-2 text-left">IMAGE</th>
+                  <th className="px-4 py-2 text-left">CURRENT STATUS</th>
+                  {isAuthenticated && user?.role === "Admin" && (
+                    <th className="px-4 py-2 text-center">Assign Staff</th>
+                  )}
                 </tr>
               </thead>
               <tbody>
                 {searchedTickets.map((ticket, index) => (
-                  <tr key={ticket._id}>
-                    <th>{index + 1}</th>
-                    <td>{ticket.issue}</td>
-                    <td>{ticket.location}</td>
-                    <td>{ticket.addedDate}</td>
-                    <td>
+                  <tr
+                    key={ticket._id}
+                    className={`transition duration-200 ${
+                      (index + 1) % 2 === 0 ? "bg-[#f2f8ff]" : "bg-white"
+                    } hover:bg-[#f0f8ff]`}
+                  >
+                    <td className="px-4 py-2">{index + 1}</td>
+                    <td className="px-4 py-2">{ticket.issue}</td>
+                    <td className="px-4 py-2">{ticket.location}</td>
+                    <td className="px-4 py-2">{formatDate(ticket.createdAt)}</td>
+                    <td className="px-4 py-2">
                       {ticket.ticketImage ? (
                         <img
                           src={ticket.ticketImage}
@@ -129,12 +138,14 @@ const TicketManagement = () => {
                         "No Image"
                       )}
                     </td>
-                    <td>
+                    <td className="px-4 py-2">
                       {user?.role === "Admin" ? (
                         <select
                           value={ticket.status}
-                          onChange={(e) => handleStatusChange(ticket._id, e.target.value)}
-                          className="select select-bordered"
+                          onChange={(e) =>
+                            handleStatusChange(ticket._id, e.target.value)
+                          }
+                          className="border px-2 py-1 rounded-md"
                         >
                           <option value="OPEN">OPEN</option>
                           <option value="IN PROGRESS">IN PROGRESS</option>
@@ -144,18 +155,18 @@ const TicketManagement = () => {
                         ticket.status
                       )}
                     </td>
-                    <td className="flex gap-2 justify-center">
-                      <BookA
-                        className="cursor-pointer hover:text-primary"
-                        onClick={() => openReadPopup(ticket._id)}
-                      />
-                      {user?.role === "Admin" && (
-                        <NotebookPen
-                          className="cursor-pointer hover:text-primary"
-                          onClick={() => openRecordTicketPopup(ticket._id)}
+                    {isAuthenticated && user?.role === "Admin" && (
+                      <td className="px-4 py-2 flex space-x-2 my-3 justify-center">
+                        <BookA
+                          onClick={() => openReadPopup(ticket._id)}
+                          className="cursor-pointer hover:text-[#003366]"
                         />
-                      )}
-                    </td>
+                        <NotebookPen
+                          onClick={() => openRecordTicketPopup(ticket._id)}
+                          className="cursor-pointer hover:text-[#003366]"
+                        />
+                      </td>
+                    )}
                   </tr>
                 ))}
               </tbody>

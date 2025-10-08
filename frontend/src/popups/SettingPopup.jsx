@@ -15,11 +15,18 @@ const SettingPopup = () => {
 
   const handleUpdatePassword = (e) => {
     e.preventDefault();
-    const data = new FormData();
-    data.append("currentPassword", currentPassword);
-    data.append("newPassword", newPassword);
-    data.append("confirmNewPassword", confirmNewPassword);
+    // const data = new FormData();
+    // data.append("currentPassword", currentPassword);
+    // data.append("newPassword", newPassword);
+    // data.append("confirmNewPassword", confirmNewPassword);
+
+    const data = {
+      currentPassword,
+      newPassword,
+      confirmNewPassword
+    };
     dispatch(updatePassword(data));
+
   };
 
   return (
