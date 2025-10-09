@@ -1,6 +1,6 @@
 import React from "react";
 import { useDispatch } from "react-redux";
-import { toggleReadTicketPopup } from "../store/slices/popUpSlice";
+import { toggleReadTicketPopup } from "../store/slices/popupSlice.js";
 
 const ReadTicketPopup = ({ ticket }) => {
   const dispatch = useDispatch();

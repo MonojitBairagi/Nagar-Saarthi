@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { updatePassword } from "../store/slices/authSlice";
-import { toggleSettingPopup } from "../store/slices/popUpSlice";
+import { updatePassword } from "../store/slices/authSlice.js";
+import { toggleSettingPopup } from "../store/slices/popupSlice.js";
 
 const SettingPopup = () => {
   const [currentPassword, setCurrentPassword] = useState("");

@@ -1,7 +1,7 @@
 import React from "react";
 import { useDispatch } from "react-redux";
-import { toggleCompleteTicketPopup } from "../store/slices/popUpSlice";
-import { completeTicket } from "../store/slices/assignSlice";
+import { toggleCompleteTicketPopup } from "../store/slices/popupSlice.js";
+import { completeTicket } from "../store/slices/assignSlice.js";
 
 const CompleteTicketPopup = ({ ticketId, email }) => {
   const dispatch = useDispatch();

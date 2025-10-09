@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchMyTickets } from "../store/slices/ticketSlice";
+import { fetchMyTickets } from "../store/slices/ticketSlice.js";
 import Header from "../layout/Header";
 
 const MyTickets = () => {

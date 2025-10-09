@@ -9,10 +9,10 @@ import ResetPassword from "./pages/ResetPassword"
 import {ToastContainer} from "react-toastify"
 import SideBar from "./layout/Sidebar";
 import { useDispatch, useSelector } from "react-redux";
-import { getUser } from "./store/slices/authSlice";
-import { fetchAllUsers } from "./store/slices/userSlice";
-import { fetchAllAssignedTickets, fetchUserAssignedTickets } from "./store/slices/assignSlice";
-import { fetchAllTickets } from "./store/slices/ticketSlice";
+import { getUser } from "./store/slices/authSlice.js";
+import { fetchAllUsers } from "./store/slices/userSlice.js";
+import { fetchAllAssignedTickets, fetchUserAssignedTickets } from "./store/slices/assignSlice.js";
+import { fetchAllTickets } from "./store/slices/ticketSlice.js";
 import { UseAppContext } from "../context/AppContext";
 import LoginSuccess from "./pages/LoginSuccess";
 const App = () => {

@@ -3,7 +3,7 @@ import { Navigate, Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import logo from "../assets/logo.png";
 import { useDispatch, useSelector } from "react-redux";
-import { login, resetAuthSlice } from "../store/slices/authSlice";
+import { login, resetAuthSlice } from "../store/slices/authSlice.js";
 
 const Login = () => {
   const [email, setEmail] = useState("");

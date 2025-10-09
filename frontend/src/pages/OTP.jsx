@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import logo from "../assets/logo.png";
 import { useDispatch, useSelector } from "react-redux";
-import { otpVerification, resetAuthSlice } from "../store/slices/authSlice";
+import { otpVerification, resetAuthSlice } from "../store/slices/authSlice.js";
 import { toast } from "react-toastify";
 import { Link, useParams, Navigate } from "react-router-dom";
 

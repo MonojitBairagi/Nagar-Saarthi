@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import logo from "../assets/logo.png";
 import { useDispatch, useSelector } from "react-redux";
-import { resetAuthSlice, resetPassword } from "../store/slices/authSlice";
+import { resetAuthSlice, resetPassword } from "../store/slices/authSlice.js";
 import { toast } from "react-toastify";
 
 const ResetPassword = () => {

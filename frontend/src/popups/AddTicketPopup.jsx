@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { addTicket } from "../store/slices/ticketSlice";
-import { toggleAddTicketPopup } from "../store/slices/popUpSlice";
+import { addTicket } from "../store/slices/ticketSlice.js";
+import { toggleAddTicketPopup } from "../store/slices/popupSlice.js";
 
 const AddTicketPopup = () => {
   const dispatch = useDispatch();

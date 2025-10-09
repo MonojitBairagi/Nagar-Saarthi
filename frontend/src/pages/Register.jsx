@@ -3,7 +3,7 @@ import logo from "../assets/logo.png";
 import { Link, Navigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { resetAuthSlice, register } from "../store/slices/authSlice";
+import { resetAuthSlice, register } from "../store/slices/authSlice.js";
 import { toast } from "react-toastify";
 
 const Register = () => {

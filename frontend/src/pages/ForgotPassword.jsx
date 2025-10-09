@@ -3,7 +3,7 @@ import logo from "../assets/logo.png";
 import { useDispatch, useSelector } from "react-redux";
 import { Navigate, Link } from "react-router-dom";
 import { toast } from "react-toastify";
-import { forgotPassword, resetAuthSlice } from "../store/slices/authSlice";
+import { forgotPassword, resetAuthSlice } from "../store/slices/authSlice.js";
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState("");

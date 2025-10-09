@@ -6,13 +6,13 @@ import {
   toggleAddTicketPopup,
   toggleReadTicketPopup,
   toggleRecordTicketPopup,
-} from "../store/slices/popUpSlice";
+} from "../store/slices/popupSlice.js";
 import {
   fetchAllTickets,
   resetTicketSlice,
   updateTicketStatus,
-} from "../store/slices/ticketSlice";
-import { fetchAllAssignedTickets, resetAssignSlice } from "../store/slices/assignSlice";
+} from "../store/slices/ticketSlice.js";
+import { fetchAllAssignedTickets, resetAssignSlice } from "../store/slices/assignSlice.js";
 import Header from "../layout/Header";
 import AddTicketPopup from "../popups/AddTicketPopup";
 import ReadTicketPopup from "../popups/ReadTicketPopup";

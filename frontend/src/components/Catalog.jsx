@@ -2,10 +2,10 @@ import React, { useEffect, useState } from "react";
 import { PiKeyReturnBold } from "react-icons/pi";
 import { FaSquareCheck } from "react-icons/fa6";
 import { useDispatch, useSelector } from "react-redux";
-import { toggleCompleteTicketPopup } from "../store/slices/popUpSlice";
+import { toggleCompleteTicketPopup } from "../store/slices/popupSlice.js";
 import { toast } from "react-toastify";
-import { fetchAllTickets, resetTicketSlice } from "../store/slices/ticketSlice";
-import { fetchAllAssignedTickets, resetAssignSlice } from "../store/slices/assignSlice";
+import { fetchAllTickets, resetTicketSlice } from "../store/slices/ticketSlice.js";
+import { fetchAllAssignedTickets, resetAssignSlice } from "../store/slices/assignSlice.js";
 import CompleteTicketPopup from "../popups/CompleteTicketPopup";
 import Header from "../layout/Header";
 

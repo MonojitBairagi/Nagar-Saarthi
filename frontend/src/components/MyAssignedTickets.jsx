@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { BookA } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
-import { toggleReadTicketPopup, toggleCompleteTicketPopup } from "../store/slices/popUpSlice";
-import { fetchUserAssignedTickets } from "../store/slices/assignSlice";
+import { toggleReadTicketPopup, toggleCompleteTicketPopup } from "../store/slices/popupSlice.js";
+import { fetchUserAssignedTickets } from "../store/slices/assignSlice.js";
 import ReadTicketPopup from "../popups/ReadTicketPopup";
 import CompleteTicketPopup from "../popups/CompleteTicketPopup";
-import { updateTicketStatus } from "../store/slices/ticketSlice";
+import { updateTicketStatus } from "../store/slices/ticketSlice.js";
 import Header from "../layout/Header";
 import { toast } from "react-toastify";
 
