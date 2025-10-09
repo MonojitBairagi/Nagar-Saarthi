@@ -11,7 +11,9 @@ const ResetPassword = () => {
   const { token } = useParams();
   const dispatch = useDispatch();
 
-  const { loading, error, message, isAuthenticated } = useSelector((state) => state.auth);
+  const { loading, error, message, isAuthenticated } = useSelector(
+    (state) => state.auth
+  );
 
   const handleResetPassword = (e) => {
     e.preventDefault();
@@ -39,50 +41,59 @@ const ResetPassword = () => {
   return (
     <div className="flex min-h-screen">
       {/* LEFT SECTION */}
-      <div className="hidden md:flex w-1/2 bg-[#001F3F] text-white flex-col justify-center items-center px-8 py-12">
-        <img src={logo} alt="logo" className="mb-12 h-[250px] w-[250px]" />
+      <div className="hidden md:flex w-1/2 bg-base-300 text-base-content flex-col justify-center items-center px-8 py-12">
+        <img src={logo} alt="logo" className="mb-12 h-64 w-64" />
         <h3 className="text-xl text-center max-w-md leading-8">
           Empowering Citizens, Enhancing Governance, Enriching Lives
         </h3>
       </div>
 
       {/* RIGHT SECTION */}
-      <div className="flex flex-col justify-center items-center w-full md:w-1/2 bg-white px-6 py-12 relative">
+      <div className="flex flex-col justify-center items-center w-full md:w-1/2 bg-base-200 px-6 py-12 relative">
         <Link
           to="/password/forgot"
-          className="absolute top-6 left-6 text-[#001F3F] hover:underline text-sm"
+          className="absolute top-6 left-6 link link-primary text-sm"
         >
           ← Back to Forgot
         </Link>
-        <div className="w-full max-w-md bg-white rounded-xl shadow-lg p-8">
+
+        <div className="card w-full max-w-md bg-base-100 shadow-xl p-6">
           <div className="flex justify-center mb-6">
-            <img src={logo} alt="logo" className="h-[250px] w-[250px]" />
+            <img src={logo} alt="logo" className="h-64 w-64" />
           </div>
-          <h2 className="text-2xl font-bold text-center text-[#001F3F]">Reset Password</h2>
-          <p className="text-sm text-gray-600 text-center mb-6">
+
+          <h2 className="text-2xl font-bold text-center text-primary">
+            Reset Password
+          </h2>
+          <p className="text-sm text-center text-base-content mb-6">
             Please enter and confirm your new password.
           </p>
-          <form onSubmit={handleResetPassword}>
-            <div className="mb-4">
-              <label className="block mb-1 text-gray-800 font-medium">New Password</label>
+
+          <form onSubmit={handleResetPassword} className="space-y-4">
+            <div className="form-control w-full">
+              <label className="label">
+                <span className="label-text">New Password</span>
+              </label>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="New password"
-                className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#003366]"
+                className="input input-bordered w-full"
                 required
               />
             </div>
 
-            <div className="mb-4">
-              <label className="block mb-1 text-gray-800 font-medium">Confirm Password</label>
+            <div className="form-control w-full">
+              <label className="label">
+                <span className="label-text">Confirm Password</span>
+              </label>
               <input
                 type="password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Confirm password"
-                className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#003366]"
+                className="input input-bordered w-full"
                 required
               />
             </div>
@@ -90,9 +101,9 @@ const ResetPassword = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#001F3F] text-white py-3 rounded-md font-semibold hover:bg-[#003366] transition"
+              className="btn btn-primary w-full"
             >
-              RESET PASSWORD
+              {loading ? "Resetting..." : "RESET PASSWORD"}
             </button>
           </form>
         </div>
@@ -102,4 +113,3 @@ const ResetPassword = () => {
 };
 
 export default ResetPassword;
-

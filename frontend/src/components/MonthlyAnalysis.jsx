@@ -7,10 +7,14 @@ export default function MonthlyAnalysis() {
   const [data, setData] = useState([]);
 
   const fetchData = async () => {
-    const res = await axios.get(`/api/v1/analysis/monthly-data`, {
-      params: { month, year },
-    });
-    setData(res.data.data);
+    try {
+      const res = await axios.get(`/api/v1/analysis/monthly-data`, {
+        params: { month, year },
+      });
+      setData(res.data.data);
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   const downloadPDF = () => {
@@ -22,6 +26,7 @@ export default function MonthlyAnalysis() {
 
   return (
     <div className="container mx-auto p-6">
+      {/* Title */}
       <h2 className="text-2xl font-bold text-center mb-6">
         Monthly Complaint Analysis
       </h2>
@@ -58,16 +63,10 @@ export default function MonthlyAnalysis() {
         </div>
 
         <div className="flex gap-2 mt-2 md:mt-0">
-          <button
-            className="btn btn-primary"
-            onClick={fetchData}
-          >
+          <button className="btn btn-primary" onClick={fetchData}>
             Show Analysis
           </button>
-          <button
-            className="btn btn-success"
-            onClick={downloadPDF}
-          >
+          <button className="btn btn-success" onClick={downloadPDF}>
             Download PDF
           </button>
         </div>
@@ -75,8 +74,8 @@ export default function MonthlyAnalysis() {
 
       {/* Table */}
       <div className="overflow-x-auto">
-        <table className="table table-zebra w-full">
-          <thead>
+        <table className="table table-zebra w-full bg-base-100">
+          <thead className="bg-primary text-primary-content">
             <tr>
               <th>Locality</th>
               <th>Total</th>
@@ -88,7 +87,7 @@ export default function MonthlyAnalysis() {
           <tbody>
             {data.length > 0 ? (
               data.map((stat) => (
-                <tr key={stat._id}>
+                <tr key={stat._id} className="hover:bg-base-200">
                   <td>{stat._id}</td>
                   <td>{stat.total}</td>
                   <td>{stat.open_count}</td>

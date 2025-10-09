@@ -5,13 +5,19 @@ export default function LoginSuccess() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Since token is now in cookie, we can just redirect
     navigate("/");
   }, [navigate]);
 
   return (
-    <div className="flex items-center justify-center min-h-screen">
-      <p className="text-lg font-medium">Logging you in...</p>
+    <div className="flex items-center justify-center min-h-screen bg-base-200">
+      <div className="card shadow-lg p-6 bg-base-100">
+        <div className="card-body text-center">
+          <p className="text-lg font-semibold text-primary">
+            Logging you in...
+          </p>
+          <progress className="progress progress-primary w-56 mt-4"></progress>
+        </div>
+      </div>
     </div>
   );
 }

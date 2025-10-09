@@ -3,9 +3,6 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-@plugin "daisyui" {
-  themes: all;
-}
 * {
   font-family: "Montserrat", serif;
   font-optical-sizing: auto;

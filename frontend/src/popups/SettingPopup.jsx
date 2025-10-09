@@ -1,9 +1,7 @@
-import React, { useState } from 'react';
-import closeIcon from "../assets/close-square.png";
-import { useDispatch, useSelector } from 'react-redux';
-import { updatePassword } from '../store/slices/authSlice';
-import settingIcon from "../assets/setting.png";
-import { toggleSettingPopup } from '../store/slices/popUpSlice';
+import React, { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { updatePassword } from "../store/slices/authSlice";
+import { toggleSettingPopup } from "../store/slices/popUpSlice";
 
 const SettingPopup = () => {
   const [currentPassword, setCurrentPassword] = useState("");
@@ -11,92 +9,94 @@ const SettingPopup = () => {
   const [confirmNewPassword, setConfirmNewPassword] = useState("");
 
   const dispatch = useDispatch();
-  const { loading } = useSelector(state => state.auth);
+  const { loading } = useSelector((state) => state.auth);
 
   const handleUpdatePassword = (e) => {
     e.preventDefault();
-    // const data = new FormData();
-    // data.append("currentPassword", currentPassword);
-    // data.append("newPassword", newPassword);
-    // data.append("confirmNewPassword", confirmNewPassword);
-
-    const data = {
-      currentPassword,
-      newPassword,
-      confirmNewPassword
-    };
+    const data = { currentPassword, newPassword, confirmNewPassword };
     dispatch(updatePassword(data));
-
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 p-5 flex items-center justify-center z-50">
-      <div className="w-full bg-white rounded-lg shadow-lg sm:w-auto lg:w-1/2 2xl:w-1/3 text-[#001F3F]">
-        <div className="p-6">
-          <header className="flex justify-between items-center mb-7 pb-5 border-b-[1px] border-[#001F3F]">
-            <div className="flex items-center gap-3">
-              <img src={settingIcon} alt="setting-icon" className="bg-gray-300 p-5 rounded-lg" />
-              <h3 className="text-xl font-bold">Change Credentials</h3>
-            </div>
-            <img src={closeIcon} alt="close-icon" onClick={() => dispatch(toggleSettingPopup())} className="cursor-pointer" />
-          </header>
+    <div className="modal modal-open">
+      <div className="modal-box max-w-lg relative">
+        {/* Close Button */}
+        <button
+          className="btn btn-sm btn-circle absolute right-4 top-4"
+          onClick={() => dispatch(toggleSettingPopup())}
+        >
+          ✕
+        </button>
 
-          <form onSubmit={handleUpdatePassword}>
-            <div className="mb-4 sm:flex gap-4 items-center">
-              <label className="block font-medium w-full">Enter Current Password</label>
-              <input
-                type="password"
-                value={currentPassword}
-                onChange={(e) => setCurrentPassword(e.target.value)}
-                placeholder="Current password"
-                className="w-full px-4 py-2 border-2 border-[#001F3F] rounded-md"
-              />
+        {/* Header */}
+        <div className="flex items-center gap-3 mb-4">
+          <div className="avatar">
+            <div className="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center">
+              ⚙️
             </div>
-
-            <div className="mb-4 sm:flex gap-4 items-center">
-              <label className="block font-medium w-full">Enter New Password</label>
-              <input
-                type="password"
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="Enter New Password"
-                className="w-full px-4 py-2 border-2 border-[#001F3F] rounded-md"
-              />
-            </div>
-
-            <div className="mb-4 sm:flex gap-4 items-center">
-              <label className="block font-medium w-full">Confirm New Password</label>
-              <input
-                type="password"
-                value={confirmNewPassword}
-                onChange={(e) => setConfirmNewPassword(e.target.value)}
-                placeholder="Confirm New Password"
-                className="w-full px-4 py-2 border-2 border-[#001F3F] rounded-md"
-              />
-            </div>
-
-            <div className="flex gap-4 mt-10 justify-end">
-              <button
-                type="button"
-                onClick={() => dispatch(toggleSettingPopup())}
-                className="px-4 py-2 bg-gray-200 text-[#001F3F] rounded-md hover:bg-gray-300"
-              >
-                CANCEL
-              </button>
-              <button
-                type="submit"
-                disabled={loading}
-                className="px-4 py-2 bg-[#001F3F] text-white rounded-md hover:bg-[#003366]"
-              >
-                CONFIRM
-              </button>
-            </div>
-          </form>
+          </div>
+          <h3 className="text-2xl font-bold text-primary">Change Credentials</h3>
         </div>
+
+        {/* Form */}
+        <form onSubmit={handleUpdatePassword} className="space-y-4">
+          <div className="form-control">
+            <label className="label font-semibold">Current Password</label>
+            <input
+              type="password"
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+              placeholder="Enter current password"
+              className="input input-bordered w-full"
+              required
+            />
+          </div>
+
+          <div className="form-control">
+            <label className="label font-semibold">New Password</label>
+            <input
+              type="password"
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              placeholder="Enter new password"
+              className="input input-bordered w-full"
+              required
+            />
+          </div>
+
+          <div className="form-control">
+            <label className="label font-semibold">Confirm New Password</label>
+            <input
+              type="password"
+              value={confirmNewPassword}
+              onChange={(e) => setConfirmNewPassword(e.target.value)}
+              placeholder="Confirm new password"
+              className="input input-bordered w-full"
+              required
+            />
+          </div>
+
+          {/* Buttons */}
+          <div className="modal-action justify-end space-x-2">
+            <button
+              type="button"
+              className="btn btn-outline"
+              onClick={() => dispatch(toggleSettingPopup())}
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={loading}
+              className="btn btn-primary"
+            >
+              Confirm
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   );
 };
 
 export default SettingPopup;
-

@@ -71,7 +71,7 @@ const TicketManagement = () => {
 
   return (
     <>
-      <main className="relative flex-1 p-6 pt-28 text-[#001F3F]">
+      <main className="relative flex-1 p-6 pt-28 bg-base-200 min-h-screen text-base-content">
         <Header />
 
         {/* Header */}
@@ -82,7 +82,7 @@ const TicketManagement = () => {
           <div className="flex flex-col lg:flex-row gap-4">
             {isAuthenticated && user?.role === "User" && (
               <button
-                className="btn btn-primary btn-outline"
+                className="btn btn-outline btn-primary"
                 onClick={() => dispatch(toggleAddTicketPopup())}
               >
                 + Generate Ticket
@@ -100,34 +100,30 @@ const TicketManagement = () => {
 
         {/* Table */}
         {tickets.length > 0 ? (
-          <div className="mt-6 overflow-auto bg-white rounded-md shadow-lg">
-            <table className="min-w-full border-collapse">
+          <div className="mt-6 overflow-auto bg-base-100 rounded-lg shadow-lg">
+            <table className="table w-full table-zebra">
               <thead>
-                <tr className="bg-[#001F3F] text-white">
-                  <th className="px-4 py-2 text-left">ID</th>
-                  <th className="px-4 py-2 text-left">ISSUE</th>
-                  <th className="px-4 py-2 text-left">LOCATION</th>
-                  <th className="px-4 py-2 text-left">DATE</th>
-                  <th className="px-4 py-2 text-left">IMAGE</th>
-                  <th className="px-4 py-2 text-left">CURRENT STATUS</th>
-                  {isAuthenticated && user?.role === "Admin" && (
-                    <th className="px-4 py-2 text-center">Assign Staff</th>
-                  )}
+                <tr className="bg-primary text-primary-content">
+                  <th>ID</th>
+                  <th>ISSUE</th>
+                  <th>LOCATION</th>
+                  <th>DATE</th>
+                  <th>IMAGE</th>
+                  <th>CURRENT STATUS</th>
+                  {isAuthenticated && user?.role === "Admin" && <th className="text-center">Assign Staff</th>}
                 </tr>
               </thead>
               <tbody>
                 {searchedTickets.map((ticket, index) => (
                   <tr
                     key={ticket._id}
-                    className={`transition duration-200 ${
-                      (index + 1) % 2 === 0 ? "bg-[#f2f8ff]" : "bg-white"
-                    } hover:bg-[#f0f8ff]`}
+                    className="hover:bg-base-200 transition-colors"
                   >
-                    <td className="px-4 py-2">{index + 1}</td>
-                    <td className="px-4 py-2">{ticket.issue}</td>
-                    <td className="px-4 py-2">{ticket.location}</td>
-                    <td className="px-4 py-2">{formatDate(ticket.createdAt)}</td>
-                    <td className="px-4 py-2">
+                    <td>{index + 1}</td>
+                    <td>{ticket.issue}</td>
+                    <td>{ticket.location}</td>
+                    <td>{formatDate(ticket.createdAt)}</td>
+                    <td>
                       {ticket.ticketImage ? (
                         <img
                           src={ticket.ticketImage}
@@ -138,14 +134,14 @@ const TicketManagement = () => {
                         "No Image"
                       )}
                     </td>
-                    <td className="px-4 py-2">
+                    <td>
                       {user?.role === "Admin" ? (
                         <select
                           value={ticket.status}
                           onChange={(e) =>
                             handleStatusChange(ticket._id, e.target.value)
                           }
-                          className="border px-2 py-1 rounded-md"
+                          className="select select-bordered select-sm w-full max-w-xs"
                         >
                           <option value="OPEN">OPEN</option>
                           <option value="IN PROGRESS">IN PROGRESS</option>
@@ -156,15 +152,9 @@ const TicketManagement = () => {
                       )}
                     </td>
                     {isAuthenticated && user?.role === "Admin" && (
-                      <td className="px-4 py-2 flex space-x-2 my-3 justify-center">
-                        <BookA
-                          onClick={() => openReadPopup(ticket._id)}
-                          className="cursor-pointer hover:text-[#003366]"
-                        />
-                        <NotebookPen
-                          onClick={() => openRecordTicketPopup(ticket._id)}
-                          className="cursor-pointer hover:text-[#003366]"
-                        />
+                      <td className="flex space-x-2 justify-center">
+                        <BookA className="cursor-pointer hover:text-primary" onClick={() => openReadPopup(ticket._id)} />
+                        <NotebookPen className="cursor-pointer hover:text-primary" onClick={() => openRecordTicketPopup(ticket._id)} />
                       </td>
                     )}
                   </tr>

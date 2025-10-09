@@ -8,7 +8,6 @@ import { forgotPassword, resetAuthSlice } from "../store/slices/authSlice";
 const ForgotPassword = () => {
   const [email, setEmail] = useState("");
   const dispatch = useDispatch();
-
   const { loading, error, message, isAuthenticated } = useSelector((state) => state.auth);
 
   const handleForgotPassword = (e) => {
@@ -25,54 +24,62 @@ const ForgotPassword = () => {
       toast.error(error);
       dispatch(resetAuthSlice());
     }
-  }, [dispatch, isAuthenticated, error, loading]);
+  }, [dispatch, error, message]);
 
-  if (isAuthenticated) {
-    return <Navigate to={"/"} />;
-  }
+  if (isAuthenticated) return <Navigate to="/" />;
 
   return (
     <div className="flex min-h-screen">
       {/* LEFT SECTION */}
-      <div className="hidden md:flex w-1/2 bg-[#001F3F] text-white flex-col items-center justify-center px-8 py-12">
-        <img src={logo} alt="logo" className="mb-12 h-[250px] w-[250px]" />
-        <h3 className="text-xl text-center max-w-md leading-8">
+      <div className="hidden md:flex w-1/2 bg-base-200 text-base-content flex-col items-center justify-center px-8 py-12 transition-all duration-300">
+        <img src={logo} alt="logo" className="mb-12 h-64 w-64 object-contain" />
+        <h3 className="text-lg text-center max-w-md leading-8 font-medium">
           Empowering Citizens, Enhancing Governance, Enriching Lives
         </h3>
       </div>
 
       {/* RIGHT SECTION */}
-      <div className="flex flex-col justify-center items-center w-full md:w-1/2 bg-white px-6 py-12 relative">
+      <div className="flex flex-col justify-center items-center w-full md:w-1/2 bg-base-100 px-6 py-12 relative transition-all duration-300">
         <Link
-          to={"/login"}
-          className="absolute top-6 left-6 text-[#001F3F] hover:underline text-sm"
+          to="/login"
+          className="absolute top-6 left-6 text-primary hover:underline text-sm font-medium"
         >
           ← Back to Login
         </Link>
-        <div className="w-full max-w-md bg-white rounded-xl shadow-lg p-8">
+
+        <div className="w-full max-w-md bg-base-100 rounded-2xl shadow-xl p-8 border border-base-300">
           <div className="flex justify-center mb-6">
-            <img src={logo} alt="logo" className="h-[250px] w-[250px]" />
+            <img src={logo} alt="logo" className="h-40 w-40 object-contain" />
           </div>
-          <h2 className="text-2xl font-bold text-center text-[#001F3F]">Forgot Password</h2>
-          <p className="text-sm text-gray-600 text-center mb-6">Please enter your email to receive a reset link.</p>
+
+          <h2 className="text-2xl font-bold text-center text-primary">
+            Forgot Password
+          </h2>
+          <p className="text-sm opacity-80 text-center mb-6">
+            Please enter your email to receive a reset link.
+          </p>
+
           <form onSubmit={handleForgotPassword}>
-            <div className="mb-4">
-              <label className="block mb-1 text-gray-800 font-medium">Email Address</label>
+            <div className="form-control w-full mb-4">
+              <label className="label">
+                <span className="label-text font-medium">Email Address</span>
+              </label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#003366]"
+                className="input input-bordered w-full"
                 required
               />
             </div>
+
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#001F3F] text-white py-3 rounded-md font-semibold hover:bg-[#003366] transition"
+              className="btn btn-primary w-full mt-2"
             >
-              RESET PASSWORD
+              {loading ? "Sending..." : "Reset Password"}
             </button>
           </form>
         </div>
@@ -82,4 +89,3 @@ const ForgotPassword = () => {
 };
 
 export default ForgotPassword;
-

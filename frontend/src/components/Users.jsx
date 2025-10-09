@@ -19,7 +19,7 @@ const Users = () => {
   const registeredUsers = users ? users.filter((u) => u.role === "User") : [];
 
   return (
-    <main className="relative flex-1 p-6 pt-28 bg-base-200 min-h-screen text-[#001F3F]">
+    <main className="relative flex-1 p-6 pt-28 bg-base-200 min-h-screen text-base-content">
       <Header />
 
       {/* Header Section */}
@@ -30,14 +30,14 @@ const Users = () => {
       {/* Users Table */}
       {registeredUsers.length > 0 ? (
         <div className="mt-6 overflow-x-auto">
-          <table className="table table-zebra w-full bg-white rounded-lg shadow-lg">
-            <thead className="bg-primary text-white">
+          <table className="table table-zebra w-full">
+            <thead className="bg-primary text-primary-content">
               <tr>
                 <th>ID</th>
                 <th>Name</th>
                 <th>Email</th>
                 <th>Role</th>
-                <th className="text-center">No. of Complaints submitted</th>
+                <th className="text-center">No. of Complaints Submitted</th>
                 <th className="text-center">Registered On</th>
               </tr>
             </thead>
@@ -56,7 +56,7 @@ const Users = () => {
           </table>
         </div>
       ) : (
-        <div className="card bg-base-100 shadow-xl p-6 mt-6">
+        <div className="card bg-base-100 shadow-lg p-6 mt-6">
           <h3 className="text-3xl font-medium text-center">
             No registered users found in Library.
           </h3>

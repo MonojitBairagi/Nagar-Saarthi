@@ -16,18 +16,20 @@ const Staff = () => {
     return `${formattedDate} ${formattedTime}`;
   };
 
+  const staffUsers = users ? users.filter((u) => u.role === "Staff") : [];
+
   return (
-    <main className="relative flex-1 p-6 pt-28">
+    <main className="relative flex-1 p-6 pt-28 bg-base-200 min-h-screen text-base-content">
       <Header />
 
       {/* Header */}
       <header className="flex flex-col gap-3 md:flex-row md:justify-between md:items-center">
-        <h2 className="text-xl font-semibold">Registered Staff</h2>
+        <h2 className="text-2xl font-semibold">Registered Staff</h2>
       </header>
 
       {/* Staff Table */}
-      {users && users.filter((u) => u.role === "Staff").length > 0 ? (
-        <div className="mt-6 overflow-auto bg-white rounded-lg shadow-lg">
+      {staffUsers.length > 0 ? (
+        <div className="mt-6 overflow-auto bg-base-100 rounded-lg shadow-lg">
           <table className="table table-zebra table-compact w-full">
             <thead className="bg-primary text-primary-content">
               <tr>
@@ -40,25 +42,26 @@ const Staff = () => {
               </tr>
             </thead>
             <tbody>
-              {users
-                .filter((u) => u.role === "Staff")
-                .map((user, index) => (
-                  <tr key={user._id}>
-                    <th>{index + 1}</th>
-                    <td>{user.name}</td>
-                    <td>{user.email}</td>
-                    <td>{user.role}</td>
-                    <td className="text-center">{user?.assignTickets?.length || 0}</td>
-                    <td className="text-center">{formatDate(user.createdAt)}</td>
-                  </tr>
-                ))}
+              {staffUsers.map((user, index) => (
+                <tr
+                  key={user._id}
+                  className="hover:bg-base-200 transition-colors"
+                >
+                  <th>{index + 1}</th>
+                  <td>{user.name}</td>
+                  <td>{user.email}</td>
+                  <td>{user.role}</td>
+                  <td className="text-center">{user?.assignTickets?.length || 0}</td>
+                  <td className="text-center">{formatDate(user.createdAt)}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
       ) : (
-        <h3 className="text-3xl mt-5 font-medium text-center">
-          No registered staff found.
-        </h3>
+        <div className="card bg-base-100 shadow-md p-6 mt-6 text-center">
+          <h3 className="text-2xl font-medium">No registered staff found.</h3>
+        </div>
       )}
     </main>
   );
