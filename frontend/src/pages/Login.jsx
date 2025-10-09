@@ -99,7 +99,8 @@ const Login = () => {
       <div className="hidden md:flex w-1/2 bg-[#f4f6f8] items-center justify-center px-8">
         <div className="text-center max-w-sm">
           <img src={logo} alt="Granthamitra" className="mx-auto mb-6 opacity-80 h-[250px] w-[250px]" />
-          <h3 className="text-xl font-semibold text-[#001F3F] mb-2">Empowering Citizens, Enhancing Governance, Enriching Lives</h3>
+          <h3 className="text-xl font-semibold text-[#001F3F] mb-2">
+          </h3>
         </div>
       </div>
     </div>
