@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import { toast } from "react-toastify";
-import { toggleAddNewAdminPopup } from "./popUpSlice";
+import { toggleAddNewAdminPopup } from "./popupSlice.js";
 
 const API_BASE = import.meta.env.VITE_BACKEND_URL;
 
