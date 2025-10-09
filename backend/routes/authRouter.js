@@ -33,7 +33,7 @@ router.get(
 
     // Create JWT for authenticated user
     const token = jwt.sign(
-      { id: req.user._id, email: req.user.email },
+      { id: req.user._id },
       process.env.JWT_SECRET_KEY,
       { expiresIn: process.env.JWT_EXPIRE }
     );
