@@ -1,54 +1,66 @@
-import React from 'react';
-import { useDispatch } from 'react-redux';
-import { toggleReadTicketPopup } from '../store/slices/popUpSlice';
+import React from "react";
+import { useDispatch } from "react-redux";
+import { toggleReadTicketPopup } from "../store/slices/popupSlice.js";
 
 const ReadTicketPopup = ({ ticket }) => {
   const dispatch = useDispatch();
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 p-5 flex items-center justify-center z-50">
-      <div className="w-11/12 bg-white rounded-lg shadow-lg sm:w-1/2 lg:w-1/3 2xl:w-1/3 text-[#001F3F]">
-        
+    <div className="modal modal-open">
+      <div className="modal-box max-w-3xl relative">
+
+        {/* Close Button */}
+        <button
+          className="btn btn-sm btn-circle absolute right-4 top-4"
+          onClick={() => dispatch(toggleReadTicketPopup())}
+        >
+          ✕
+        </button>
+
         {/* Header */}
-        <div className="flex justify-between items-center bg-[#001F3F] text-white px-6 py-4 rounded-t-lg">
-          <h2 className="text-lg font-bold">View Ticket Info</h2>
-          <button
-            className="text-white text-lg font-bold"
-            onClick={() => dispatch(toggleReadTicketPopup())}
-          >
-            &times;
-          </button>
-        </div>
+        <h2 className="text-2xl font-bold mb-6 text-center text-primary">
+          Ticket Details
+        </h2>
 
-        {/* Content */}
-        <div className="p-6 space-y-4">
-          <div>
-            <label className="block font-semibold">Location</label>
-            <p className="border-2 border-[#001F3F] px-4 py-2 bg-[#F0F4F8] rounded-md">
-              {ticket?.location}
-            </p>
-          </div>
-
-          <div>
-            <label className="block font-semibold">Issue</label>
-            <p className="border-2 border-[#001F3F] px-4 py-2 bg-[#F0F4F8] rounded-md">
-              {ticket?.issue}
-            </p>
-          </div>
-
-          <div>
-            <label className="block font-semibold">Description</label>
-            <p className="border-2 border-[#001F3F] px-4 py-2 bg-[#F0F4F8] rounded-md">
-              {ticket?.description}
-            </p>
-          </div>
+        {/* Content Table */}
+        <div className="overflow-x-auto">
+          <table className="table w-full border border-base-300">
+            <tbody>
+              {[
+                ["Location", ticket?.location],
+                ["Issue", ticket?.issue],
+                ["Description", ticket?.description],
+                ["Date Added", ticket?.addedDate],
+                ["Image", ticket?.image],
+              ].map(([label, value], index) => (
+                <tr
+                  key={index}
+                  className={index % 2 === 0 ? "bg-base-200" : ""}
+                >
+                  <td className="font-semibold text-lg">{label}</td>
+                  <td className="text-lg">
+                    {label === "Image" && value ? (
+                      <img
+                        src={value}
+                        alt="Ticket"
+                        className="max-w-xs rounded-lg"
+                      />
+                    ) : value ? (
+                      <span className="whitespace-pre-wrap">{value}</span>
+                    ) : (
+                      "N/A"
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
 
         {/* Footer */}
-        <div className="flex justify-end px-6 py-4 bg-[#F0F4F8] rounded-b-lg">
+        <div className="modal-action">
           <button
-            className="px-4 py-2 bg-[#001F3F] text-white rounded-md hover:bg-[#003366]"
-            type="button"
+            className="btn btn-primary"
             onClick={() => dispatch(toggleReadTicketPopup())}
           >
             Close

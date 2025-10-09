@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import logo from "../assets/logo.png";
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { resetAuthSlice, register } from "../store/slices/authSlice";
+import { resetAuthSlice, register } from "../store/slices/authSlice.js";
 import { toast } from "react-toastify";
 
 const Register = () => {
@@ -12,7 +12,9 @@ const Register = () => {
   const [password, setPassword] = useState("");
 
   const dispatch = useDispatch();
-  const { loading, error, message, isAuthenticated } = useSelector(state => state.auth);
+  const { loading, error, message, isAuthenticated } = useSelector(
+    (state) => state.auth
+  );
   const navigateTo = useNavigate();
 
   const handleRegister = (e) => {
@@ -41,52 +43,92 @@ const Register = () => {
   return (
     <div className="flex min-h-screen">
       {/* LEFT PANEL */}
-      <div className="hidden md:flex flex-col justify-center items-center w-1/2 bg-gray-100 text-center p-8">
-        <img src={logo} alt="logo" className="mb-12 h-[250px] w-[250px]" />
-        <h2 className="text-2xl font-bold text-[#001F3F]">Already have an account?</h2>
-        <p className="text-gray-600 mt-2 mb-6">Log in to enter your citizen portal.</p>
-        <Link to="/login" className="px-6 py-2 border-2 border-[#001F3F] rounded-md text-[#001F3F] font-semibold hover:bg-[#001F3F] hover:text-white transition">
+      <div className="hidden md:flex flex-col justify-center items-center w-1/2 bg-base-300 text-center p-8">
+        <img src={logo} alt="logo" className="mb-12 h-64 w-64" />
+        <h2 className="text-2xl font-bold text-primary">Already have an account?</h2>
+        <p className="text-base-content mt-2 mb-6">
+          Log in to enter your citizen portal.
+        </p>
+        <Link className="btn btn-outline btn-primary" to="/login">
           Sign In
         </Link>
       </div>
 
       {/* RIGHT PANEL (Form) */}
-      <div className="flex flex-col justify-center items-center w-full md:w-1/2 bg-[#001F3F] px-6 py-12">
-        <div className="w-full max-w-md bg-white rounded-xl shadow-lg p-8">
+      <div className="flex flex-col justify-center items-center w-full md:w-1/2 bg-base-200 p-8">
+        <div className="card w-full max-w-md bg-base-100 shadow-xl p-6">
           <div className="flex justify-center mb-6">
-            <img src={logo} alt="logo" className="h-[250px] w-[250px]" />
+            <img src={logo} alt="logo" className="h-64 w-64" />
           </div>
-          <h2 className="text-2xl font-bold text-center text-[#001F3F]">Create Your Account</h2>
-          <p className="text-sm text-gray-600 text-center mb-6">Sign up to access your citizen portal.</p>
 
-          <form onSubmit={handleRegister}>
-            <div className="mb-4">
-              <label className="block mb-1 text-gray-800 font-medium">Full Name</label>
-              <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Pandala Govind"
-                className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#003366]" required />
+          <h2 className="text-2xl font-bold text-center text-primary">
+            Create Your Account
+          </h2>
+          <p className="text-sm text-center text-base-content mb-6">
+            Sign up to access your citizen portal.
+          </p>
+
+          <form onSubmit={handleRegister} className="space-y-4">
+            <div className="form-control w-full">
+              <label className="label">
+                <span className="label-text">Full Name</span>
+              </label>
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Pandala Govind"
+                className="input input-bordered w-full"
+                required
+              />
             </div>
 
-            <div className="mb-4">
-              <label className="block mb-1 text-gray-800 font-medium">Email</label>
-              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com"
-                className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#003366]" required />
+            <div className="form-control w-full">
+              <label className="label">
+                <span className="label-text">Email</span>
+              </label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="input input-bordered w-full"
+                required
+              />
             </div>
 
-            <div className="mb-6">
-              <label className="block mb-1 text-gray-800 font-medium">Password</label>
-              <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="********"
-                className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#003366]" required />
+            <div className="form-control w-full">
+              <label className="label">
+                <span className="label-text">Password</span>
+              </label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="********"
+                className="input input-bordered w-full"
+                required
+              />
             </div>
 
-            <button type="submit" disabled={loading}
-              className="w-full bg-[#001F3F] text-white py-3 rounded-md font-semibold hover:bg-[#003366] transition">
-              Sign Up
+            <button
+              type="submit"
+              disabled={loading}
+              className="btn btn-primary w-full"
+            >
+              {loading ? "Signing Up..." : "Sign Up"}
             </button>
-
-            <p className="mt-4 text-sm text-center text-gray-600">
-              Already registered? <Link to="/login" className="text-[#003366] font-medium hover:underline">Sign in here</Link>
-            </p>
           </form>
+
+          <p className="mt-4 text-sm text-center text-base-content">
+            Already registered?{" "}
+            <Link
+              to="/login"
+              className="link link-primary font-medium hover:underline"
+            >
+              Sign in here
+            </Link>
+          </p>
         </div>
       </div>
     </div>

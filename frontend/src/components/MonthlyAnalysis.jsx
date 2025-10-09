@@ -7,10 +7,14 @@ export default function MonthlyAnalysis() {
   const [data, setData] = useState([]);
 
   const fetchData = async () => {
-    const res = await axios.get(`/api/v1/analysis/monthly-data`, {
-      params: { month, year },
-    });
-    setData(res.data.data);
+    try {
+      const res = await axios.get(`/api/v1/analysis/monthly-data`, {
+        params: { month, year },
+      });
+      setData(res.data.data);
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   const downloadPDF = () => {
@@ -21,96 +25,79 @@ export default function MonthlyAnalysis() {
   };
 
   return (
-    <div style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
-      <h2 style={{ textAlign: "center", marginBottom: "20px" }}>
+    <div className="container mx-auto p-6">
+      {/* Title */}
+      <h2 className="text-2xl font-bold text-center mb-6">
         Monthly Complaint Analysis
       </h2>
 
-      <div style={{ textAlign: "center", marginBottom: "20px" }}>
-        <label>Month:</label>
-        <select
-          value={month}
-          onChange={(e) => setMonth(e.target.value)}
-          style={{ marginLeft: "5px", padding: "5px" }}
-        >
-          {Array.from({ length: 12 }, (_, i) => (
-            <option key={i + 1} value={i + 1}>
-              {new Date(0, i).toLocaleString("default", { month: "long" })}
-            </option>
-          ))}
-        </select>
+      {/* Controls */}
+      <div className="flex flex-col md:flex-row items-center justify-center gap-4 mb-6">
+        <div className="form-control">
+          <label className="label">
+            <span className="label-text">Month</span>
+          </label>
+          <select
+            value={month}
+            onChange={(e) => setMonth(e.target.value)}
+            className="select select-bordered w-full max-w-xs"
+          >
+            {Array.from({ length: 12 }, (_, i) => (
+              <option key={i + 1} value={i + 1}>
+                {new Date(0, i).toLocaleString("default", { month: "long" })}
+              </option>
+            ))}
+          </select>
+        </div>
 
-        <label style={{ marginLeft: "10px" }}>Year:</label>
-        <input
-          type="number"
-          value={year}
-          onChange={(e) => setYear(e.target.value)}
-          style={{ width: "100px", marginLeft: "5px", padding: "5px" }}
-        />
+        <div className="form-control">
+          <label className="label">
+            <span className="label-text">Year</span>
+          </label>
+          <input
+            type="number"
+            value={year}
+            onChange={(e) => setYear(e.target.value)}
+            className="input input-bordered w-full max-w-xs"
+          />
+        </div>
 
-        <button
-          style={{
-            marginLeft: "10px",
-            padding: "6px 12px",
-            cursor: "pointer",
-            backgroundColor: "#007BFF",
-            color: "#fff",
-            border: "none",
-            borderRadius: "4px",
-          }}
-          onClick={fetchData}
-        >
-          Show Analysis
-        </button>
-        <button
-          style={{
-            marginLeft: "10px",
-            padding: "6px 12px",
-            cursor: "pointer",
-            backgroundColor: "#28A745",
-            color: "#fff",
-            border: "none",
-            borderRadius: "4px",
-          }}
-          onClick={downloadPDF}
-        >
-          Download PDF
-        </button>
+        <div className="flex gap-2 mt-2 md:mt-0">
+          <button className="btn btn-primary" onClick={fetchData}>
+            Show Analysis
+          </button>
+          <button className="btn btn-success" onClick={downloadPDF}>
+            Download PDF
+          </button>
+        </div>
       </div>
 
-      <div style={{ overflowX: "auto" }}>
-        <table
-          style={{
-            margin: "0 auto",
-            borderCollapse: "collapse",
-            width: "80%",
-            minWidth: "600px",
-            boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
-          }}
-        >
-          <thead>
-            <tr style={{ backgroundColor: "#f8f9fa" }}>
-              <th style={thStyle}>Locality</th>
-              <th style={thStyle}>Total</th>
-              <th style={thStyle}>Open</th>
-              <th style={thStyle}>In Progress</th>
-              <th style={thStyle}>Resolved</th>
+      {/* Table */}
+      <div className="overflow-x-auto">
+        <table className="table table-zebra w-full bg-base-100">
+          <thead className="bg-primary text-primary-content">
+            <tr>
+              <th>Locality</th>
+              <th>Total</th>
+              <th>Open</th>
+              <th>In Progress</th>
+              <th>Resolved</th>
             </tr>
           </thead>
           <tbody>
             {data.length > 0 ? (
               data.map((stat) => (
-                <tr key={stat._id} style={{ textAlign: "center" }}>
-                  <td style={tdStyle}>{stat._id}</td>
-                  <td style={tdStyle}>{stat.total}</td>
-                  <td style={tdStyle}>{stat.open_count}</td>
-                  <td style={tdStyle}>{stat.inprogress_count}</td>
-                  <td style={tdStyle}>{stat.resolved_count}</td>
+                <tr key={stat._id} className="hover:bg-base-200">
+                  <td>{stat._id}</td>
+                  <td>{stat.total}</td>
+                  <td>{stat.open_count}</td>
+                  <td>{stat.inprogress_count}</td>
+                  <td>{stat.resolved_count}</td>
                 </tr>
               ))
             ) : (
               <tr>
-                <td colSpan="5" style={{ textAlign: "center", padding: "12px" }}>
+                <td colSpan="5" className="text-center py-4">
                   No data available
                 </td>
               </tr>
@@ -121,17 +108,3 @@ export default function MonthlyAnalysis() {
     </div>
   );
 }
-
-// --- Reusable Styles ---
-const thStyle = {
-  padding: "10px 15px",
-  border: "1px solid #ddd",
-  textAlign: "center",
-  fontWeight: "bold",
-};
-
-const tdStyle = {
-  padding: "8px 15px",
-  border: "1px solid #ddd",
-  textAlign: "center",
-};

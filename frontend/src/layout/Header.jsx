@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import settingIcon from "../assets/setting.png";
 import userIcon from "../assets/user.png";
 import { useDispatch, useSelector } from "react-redux";
-import { toggleSettingPopup } from "../store/slices/popUpSlice";
+import { toggleSettingPopup } from "../store/slices/popupSlice.js";
 
 const Header = () => {
   const dispatch = useDispatch();
@@ -30,37 +30,42 @@ const Header = () => {
   }, []);
 
   return (
-    <header className="absolute top-0 bg-white w-full py-4 px-6 left-0 shadow-md flex justify-between items-center z-50">
+    <header className="absolute top-0 bg-base-100 w-full py-4 px-6 left-0 shadow-md flex justify-between items-center z-50">
       {/* LEFT SIDE */}
       <div className="flex items-center gap-2">
-        <img src={userIcon} alt="userIcon" className="w-3 h-8" />
-        <div className="flex flex-col text-[#003366]"> {/* [style-modified: text color updated to lighter navy] */}
-          <span className="text-sm font-medium sm:text-lg lg:text-xl sm:font-semibold">
+        <img src={userIcon} alt="userIcon" className="w-6 h-6" />
+        <div className="flex flex-col text-base-content">
+          <span className="text-sm sm:text-lg lg:text-xl font-semibold">
             {user?.name || "Guest"}
           </span>
-          <span className="text-sm font-medium sm:text-lg sm:font-medium">
+          <span className="text-xs sm:text-sm font-medium">
             {user?.role || "User"}
           </span>
         </div>
       </div>
 
       {/* RIGHT SIDE */}
-      <div className="hidden md:flex items-center gap-4">
-        <div className="flex flex-col text-sm lg:text-base items-end font-semibold text-[#003366]"> {/* [style-modified: text color updated] */}
-          <span>{currentTime}</span>
-          <span>{currentDate}</span>
+      <div className="flex items-center gap-4">
+        {/* Date & Time */}
+        <div className="flex flex-col text-right text-sm md:text-base font-medium text-primary">
+          <span className="font-bold">{currentTime}</span>
+          <span className="text-base-content/80">{currentDate}</span>
         </div>
-        <div className="h-10 w-[2px] bg-[#003366] mx-2" /> {/* [style-modified: divider color updated] */}
-        <img
-          src={settingIcon}
-          alt="settingIcon"
-          className="w-8 h-8 cursor-pointer"
+
+        {/* Divider */}
+        <div className="divider divider-horizontal h-6"></div>
+
+        {/* Settings */}
+        <button
+          className="btn btn-ghost btn-circle"
           onClick={() => dispatch(toggleSettingPopup())}
-        />
+          title="Settings"
+        >
+          <img src={settingIcon} alt="settings" className="w-6 h-6" />
+        </button>
       </div>
     </header>
   );
 };
 
 export default Header;
-

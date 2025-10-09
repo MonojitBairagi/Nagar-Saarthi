@@ -16,61 +16,55 @@ const Staff = () => {
     return `${formattedDate} ${formattedTime}`;
   };
 
+  const staffUsers = users ? users.filter((u) => u.role === "Staff") : [];
+
   return (
-    <main className="relative flex-1 p-6 pt-28 text-[#001F3F]">
+    <main className="relative flex-1 p-6 pt-28 bg-base-200 min-h-screen text-base-content">
       <Header />
 
+      {/* Header */}
       <header className="flex flex-col gap-3 md:flex-row md:justify-between md:items-center">
-        <h2 className="text-xl font-medium md:text-2xl md:font-semibold">
-          Registered Staff
-        </h2>
+        <h2 className="text-2xl font-semibold">Registered Staff</h2>
       </header>
 
-      {users && users.filter((u) => u.role === "Staff").length > 0 ? (
-        <div className="mt-6 overflow-auto bg-white rounded-md shadow-lg">
-          <table className="min-w-full border-collapse">
-            <thead>
-              <tr className="bg-[#001F3F] text-white">
-                <th className="px-4 py-2 text-left">ID</th>
-                <th className="px-4 py-2 text-left">Name</th>
-                <th className="px-4 py-2 text-left">Email</th>
-                <th className="px-4 py-2 text-left">Role</th>
-                <th className="px-4 py-2 text-center">No. of Complaints Assigned</th>
-                <th className="px-4 py-2 text-center">Registered On</th>
+      {/* Staff Table */}
+      {staffUsers.length > 0 ? (
+        <div className="mt-6 overflow-auto bg-base-100 rounded-lg shadow-lg">
+          <table className="table table-zebra table-compact w-full">
+            <thead className="bg-primary text-primary-content">
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th className="text-center">No. of Complaints Assigned</th>
+                <th className="text-center">Registered On</th>
               </tr>
             </thead>
             <tbody>
-              {users
-                .filter((u) => u.role === "Staff")
-                .map((user, index) => (
-                  <tr
-                    key={user._id}
-                    className={(index + 1) % 2 === 0 ? "bg-[#F0F8FF]" : "bg-white"}
-                  >
-                    <td className="px-4 py-2">{index + 1}</td>
-                    <td className="px-4 py-2">{user.name}</td>
-                    <td className="px-4 py-2">{user.email}</td>
-                    <td className="px-4 py-2">{user.role}</td>
-                    <td className="px-4 py-2 text-center">
-                      {user?.assignTickets.length}
-                    </td>
-                    <td className="px-4 py-2 text-center">
-                      {formatDate(user.createdAt)}
-                    </td>
-                  </tr>
-                ))}
+              {staffUsers.map((user, index) => (
+                <tr
+                  key={user._id}
+                  className="hover:bg-base-200 transition-colors"
+                >
+                  <th>{index + 1}</th>
+                  <td>{user.name}</td>
+                  <td>{user.email}</td>
+                  <td>{user.role}</td>
+                  <td className="text-center">{user?.assignTickets?.length || 0}</td>
+                  <td className="text-center">{formatDate(user.createdAt)}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
       ) : (
-        <h3 className="text-3xl mt-5 font-medium">
-          No registered staff found.
-        </h3>
+        <div className="card bg-base-100 shadow-md p-6 mt-6 text-center">
+          <h3 className="text-2xl font-medium">No registered staff found.</h3>
+        </div>
       )}
     </main>
   );
 };
 
 export default Staff;
-
-

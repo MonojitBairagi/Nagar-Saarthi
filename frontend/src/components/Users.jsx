@@ -16,61 +16,54 @@ const Users = () => {
     return `${formattedDate} ${formattedTime}`;
   };
 
+  const registeredUsers = users ? users.filter((u) => u.role === "User") : [];
+
   return (
-    <main className="relative flex-1 p-6 pt-28 text-[#001F3F]">
+    <main className="relative flex-1 p-6 pt-28 bg-base-200 min-h-screen text-base-content">
       <Header />
 
-      <header className="flex flex-col gap-3 md:flex-row md:justify-between md:items-center">
-        <h2 className="text-xl font-medium md:text-2xl md:font-semibold">
-          Registered Users
-        </h2>
-      </header>
+      {/* Header Section */}
+      <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-3">
+        <h2 className="text-2xl font-semibold">Registered Users</h2>
+      </div>
 
-      {users && users.filter((u) => u.role === "User").length > 0 ? (
-        <div className="mt-6 overflow-auto bg-white rounded-md shadow-lg">
-          <table className="min-w-full border-collapse">
-            <thead>
-              <tr className="bg-[#001F3F] text-white">
-                <th className="px-4 py-2 text-left">ID</th>
-                <th className="px-4 py-2 text-left">Name</th>
-                <th className="px-4 py-2 text-left">Email</th>
-                <th className="px-4 py-2 text-left">Role</th>
-                <th className="px-4 py-2 text-center">No. of Complaints submitted</th>
-                <th className="px-4 py-2 text-center">Registered On</th>
+      {/* Users Table */}
+      {registeredUsers.length > 0 ? (
+        <div className="mt-6 overflow-x-auto">
+          <table className="table table-zebra w-full">
+            <thead className="bg-primary text-primary-content">
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th className="text-center">No. of Complaints Submitted</th>
+                <th className="text-center">Registered On</th>
               </tr>
             </thead>
             <tbody>
-              {users
-                .filter((u) => u.role === "User")
-                .map((user, index) => (
-                  <tr
-                    key={user._id}
-                    className={(index + 1) % 2 === 0 ? "bg-[#F0F8FF]" : "bg-white"}
-                  >
-                    <td className="px-4 py-2">{index + 1}</td>
-                    <td className="px-4 py-2">{user.name}</td>
-                    <td className="px-4 py-2">{user.email}</td>
-                    <td className="px-4 py-2">{user.role}</td>
-                    <td className="px-4 py-2 text-center">
-                      {user?.borrowTickets.length}
-                    </td>
-                    <td className="px-4 py-2 text-center">
-                      {formatDate(user.createdAt)}
-                    </td>
-                  </tr>
-                ))}
+              {registeredUsers.map((user, index) => (
+                <tr key={user._id}>
+                  <th>{index + 1}</th>
+                  <td>{user.name}</td>
+                  <td>{user.email}</td>
+                  <td>{user.role}</td>
+                  <td className="text-center">{user?.borrowTickets?.length || 0}</td>
+                  <td className="text-center">{formatDate(user.createdAt)}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
       ) : (
-        <h3 className="text-3xl mt-5 font-medium">
-          No registered users found in Library.
-        </h3>
+        <div className="card bg-base-100 shadow-lg p-6 mt-6">
+          <h3 className="text-3xl font-medium text-center">
+            No registered users found in Library.
+          </h3>
+        </div>
       )}
     </main>
   );
 };
 
 export default Users;
-
-

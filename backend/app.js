@@ -11,6 +11,7 @@ import userRouter from "./routes/userRouter.js"
 import expressFileupload from "express-fileupload"
 import { removeUnverifiedAccounts } from "./services/removeUnverifiedAccounts.js";
 import heatMapRouter from "./routes/heapmapRouter.js";
+import passport from "./config/passport.js";
 import analysisRouter from "./routes/monthlyAnalysisRouter.js";
 export const app = express();
 
@@ -23,6 +24,10 @@ app.use(cors({
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
 }));
+
+
+
+app.use(passport.initialize());
 
 app.use(cookieParser()); // 
 app.use(express.json());

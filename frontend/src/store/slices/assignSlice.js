@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
-import { toggleRecordTicketPopup } from "./popUpSlice";
+import { toggleRecordTicketPopup } from "./popupSlice.js";
 
 const API_BASE = import.meta.env.VITE_BACKEND_URL;
 
