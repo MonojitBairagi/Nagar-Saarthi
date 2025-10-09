@@ -1,7 +1,7 @@
-import daisyui from "daisyui";
+const daisyui = require("daisyui");
 
 /** @type {import('tailwindcss').Config} */
-export default {
+module.exports = {
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
