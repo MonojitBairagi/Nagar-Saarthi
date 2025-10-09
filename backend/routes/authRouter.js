@@ -41,7 +41,7 @@ router.get(
     // Set JWT in HttpOnly cookie so middleware can read it
     res.cookie("token", token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production", // true in production
+      secure: process.env.NODE_ENV == "production", // true in production
       sameSite: "lax",
       maxAge: parseInt(process.env.JWT_EXPIRE_MS), // e.g., 7 days in ms
     });
