@@ -30,7 +30,7 @@ const TicketManagement = () => {
     useSelector((state) => state.popup);
 
   // Local state
-  const [readTicket, setReadTicket] = useState({});
+  const [readTicket, setReadTicket] = useState(null);
   const [assignTicketId, setAssignTicketId] = useState("");
   const [searchedKeyword, setSearchedKeyword] = useState("");
   const [zoomedImage, setZoomedImage] = useState(null);
@@ -38,7 +38,7 @@ const TicketManagement = () => {
   // Open ticket read popup
   const openReadPopup = (id) => {
     const ticket = tickets.find((ticket) => ticket._id === id);
-    setReadTicket(ticket);
+    setReadTicket(ticket || {});
     dispatch(toggleReadTicketPopup());
   };
 
@@ -48,24 +48,26 @@ const TicketManagement = () => {
     dispatch(toggleRecordTicketPopup());
   };
 
-  // Update ticket status
   const handleStatusChange = (ticketId, newStatus) => {
     dispatch(updateTicketStatus({ ticketId, status: newStatus }))
-      .then(() => toast.success("Status updated successfully!"))
+      .then(() => {
+        toast.success("Status updated successfully!");
+        dispatch(fetchAllTickets());
+      })
       .catch(() => toast.error("Failed to update status"));
   };
 
   // Toast notifications for messages/errors
   const { message, error } = useSelector((state) => state.assign);
   useEffect(() => {
-    if (message) toast.success(message);
-    if (error) toast.error(error);
-
     if (message || error) {
-      dispatch(fetchAllAssignedTickets());
+      toast.success(message || error);
       dispatch(fetchAllTickets());
+      dispatch(fetchAllAssignedTickets());
+      dispatch(resetAssignSlice());
+      dispatch(resetTicketSlice());
     }
-  }, [dispatch, message, error]);
+  }, [message, error, dispatch]);
 
   const handleSearch = (e) => setSearchedKeyword(e.target.value.toLowerCase());
 
@@ -82,7 +84,7 @@ const TicketManagement = () => {
     (ticket) =>
       ticket.issue?.toLowerCase().includes(searchedKeyword) ||
       ticket.location?.toLowerCase().includes(searchedKeyword) ||
-      ticket.addedDate?.toLowerCase().includes(searchedKeyword)
+      ticket.createdAt?.toString().toLowerCase().includes(searchedKeyword)
   );
 
   const formatDate = (ts) => new Date(ts).toLocaleString();
@@ -116,8 +118,8 @@ const TicketManagement = () => {
           </div>
         </div>
 
-        {/* Tickets Table */}
-        {mergedTickets.length > 0 ? (
+        {/* Table */}
+        {tickets.length > 0 ? (
           <div className="mt-6 overflow-auto bg-base-100 rounded-lg shadow-lg">
             <table className="table w-full table-zebra">
               <thead>
@@ -182,7 +184,7 @@ const TicketManagement = () => {
 
       {/* Popups */}
       {addTicketPopup && <AddTicketPopup />}
-      {readTicketPopup && <ReadTicketPopup ticket={readTicket} />}
+      {readTicketPopup && readTicket && <ReadTicketPopup ticket={readTicket} />}
       {recordTicketPopup && <RecordTicketPopup ticketId={assignTicketId} />}
 
       {/* Zoomed Image Modal */}
