@@ -12,55 +12,73 @@ import {
   resetTicketSlice,
   updateTicketStatus,
 } from "../store/slices/ticketSlice.js";
-import { fetchAllAssignedTickets, resetAssignSlice } from "../store/slices/assignSlice.js";
+import { fetchAllAssignedTickets } from "../store/slices/assignSlice.js";
 import Header from "../layout/Header";
 import AddTicketPopup from "../popups/AddTicketPopup";
 import ReadTicketPopup from "../popups/ReadTicketPopup";
 import RecordTicketPopup from "../popups/RecordTicketPopup";
+import { motion, AnimatePresence } from "framer-motion";
 
 const TicketManagement = () => {
   const dispatch = useDispatch();
-  const { loading, error, message, tickets = [] } = useSelector((state) => state.ticket);
-  const { isAuthenticated, user } = useSelector((state) => state.auth);
-  const { addTicketPopup, readTicketPopup, recordTicketPopup } = useSelector((state) => state.popup);
 
+  // Redux state
+  const { tickets = [] } = useSelector((state) => state.ticket);
+  const { allAssignedTickets } = useSelector((state) => state.assign);
+  const { isAuthenticated, user } = useSelector((state) => state.auth);
+  const { addTicketPopup, readTicketPopup, recordTicketPopup } =
+    useSelector((state) => state.popup);
+
+  // Local state
   const [readTicket, setReadTicket] = useState({});
   const [assignTicketId, setAssignTicketId] = useState("");
   const [searchedKeyword, setSearchedKeyword] = useState("");
+  const [zoomedImage, setZoomedImage] = useState(null);
 
+  // Open ticket read popup
   const openReadPopup = (id) => {
     const ticket = tickets.find((ticket) => ticket._id === id);
     setReadTicket(ticket);
     dispatch(toggleReadTicketPopup());
   };
 
+  // Open record ticket popup
   const openRecordTicketPopup = (ticketId) => {
     setAssignTicketId(ticketId);
     dispatch(toggleRecordTicketPopup());
   };
 
+  // Update ticket status
   const handleStatusChange = (ticketId, newStatus) => {
     dispatch(updateTicketStatus({ ticketId, status: newStatus }))
-      .then(() => {
-        toast.success("Status updated successfully!");
-        dispatch(fetchAllTickets());
-      })
+      .then(() => toast.success("Status updated successfully!"))
       .catch(() => toast.error("Failed to update status"));
   };
 
+  // Toast notifications for messages/errors
+  const { message, error } = useSelector((state) => state.assign);
   useEffect(() => {
+    if (message) toast.success(message);
+    if (error) toast.error(error);
+
     if (message || error) {
-      toast.success(message || error);
-      dispatch(fetchAllTickets());
       dispatch(fetchAllAssignedTickets());
-      dispatch(resetAssignSlice());
-      dispatch(resetTicketSlice());
+      dispatch(fetchAllTickets());
     }
   }, [dispatch, message, error]);
 
   const handleSearch = (e) => setSearchedKeyword(e.target.value.toLowerCase());
 
-  const searchedTickets = tickets.filter(
+  // Merge assigned info into tickets for display
+  const mergedTickets = tickets.map((ticket) => {
+    const assigned = allAssignedTickets.find((t) => t._id === ticket._id);
+    return assigned
+      ? { ...ticket, staffEmail: assigned.staffEmail, status: assigned.status }
+      : ticket;
+  });
+
+  // Filter tickets by search keyword
+  const searchedTickets = mergedTickets.filter(
     (ticket) =>
       ticket.issue?.toLowerCase().includes(searchedKeyword) ||
       ticket.location?.toLowerCase().includes(searchedKeyword) ||
@@ -74,7 +92,7 @@ const TicketManagement = () => {
       <main className="relative flex-1 p-6 pt-28 bg-base-200 min-h-screen text-base-content">
         <Header />
 
-        {/* Header */}
+        {/* Header and search */}
         <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
           <h2 className="text-2xl font-semibold">
             {user?.role === "Admin" ? "Ticket Management" : "Tickets"}
@@ -98,8 +116,8 @@ const TicketManagement = () => {
           </div>
         </div>
 
-        {/* Table */}
-        {tickets.length > 0 ? (
+        {/* Tickets Table */}
+        {mergedTickets.length > 0 ? (
           <div className="mt-6 overflow-auto bg-base-100 rounded-lg shadow-lg">
             <table className="table w-full table-zebra">
               <thead>
@@ -110,7 +128,9 @@ const TicketManagement = () => {
                   <th>DATE</th>
                   <th>IMAGE</th>
                   <th>CURRENT STATUS</th>
-                  {isAuthenticated && user?.role === "Admin" && <th className="text-center">Assign Staff</th>}
+                  {isAuthenticated && user?.role === "Admin" && (
+                    <th className="text-center">Assign Staff</th>
+                  )}
                 </tr>
               </thead>
               <tbody>
@@ -124,37 +144,28 @@ const TicketManagement = () => {
                     <td>{ticket.location}</td>
                     <td>{formatDate(ticket.createdAt)}</td>
                     <td>
-                      {ticket.ticketImage ? (
+                      {ticket.image ? (
                         <img
-                          src={ticket.ticketImage}
+                          src={ticket.image}
                           alt={ticket.issue}
-                          className="w-16 h-16 object-cover rounded-md"
+                          className="w-16 h-16 object-cover rounded-md cursor-pointer hover:scale-110 transition-transform duration-200"
+                          onClick={() => setZoomedImage(ticket.image)}
                         />
                       ) : (
                         "No Image"
                       )}
                     </td>
-                    <td>
-                      {user?.role === "Admin" ? (
-                        <select
-                          value={ticket.status}
-                          onChange={(e) =>
-                            handleStatusChange(ticket._id, e.target.value)
-                          }
-                          className="select select-bordered select-sm w-full max-w-xs"
-                        >
-                          <option value="OPEN">OPEN</option>
-                          <option value="IN PROGRESS">IN PROGRESS</option>
-                          <option value="RESOLVED">RESOLVED</option>
-                        </select>
-                      ) : (
-                        ticket.status
-                      )}
-                    </td>
+                    <td>{ticket.status}</td>
                     {isAuthenticated && user?.role === "Admin" && (
                       <td className="flex space-x-2 justify-center">
-                        <BookA className="cursor-pointer hover:text-primary" onClick={() => openReadPopup(ticket._id)} />
-                        <NotebookPen className="cursor-pointer hover:text-primary" onClick={() => openRecordTicketPopup(ticket._id)} />
+                        <BookA
+                          className="cursor-pointer hover:text-primary"
+                          onClick={() => openReadPopup(ticket._id)}
+                        />
+                        <NotebookPen
+                          className="cursor-pointer hover:text-primary"
+                          onClick={() => openRecordTicketPopup(ticket._id)}
+                        />
                       </td>
                     )}
                   </tr>
@@ -173,6 +184,40 @@ const TicketManagement = () => {
       {addTicketPopup && <AddTicketPopup />}
       {readTicketPopup && <ReadTicketPopup ticket={readTicket} />}
       {recordTicketPopup && <RecordTicketPopup ticketId={assignTicketId} />}
+
+      {/* Zoomed Image Modal */}
+      <AnimatePresence>
+        {zoomedImage && (
+          <motion.div
+            key="zoomedImage"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setZoomedImage(null)}
+            className="fixed inset-0 bg-black bg-opacity-80 flex justify-center items-center z-50 cursor-zoom-out"
+          >
+            <motion.img
+              key={zoomedImage}
+              src={zoomedImage}
+              alt="Zoomed Ticket"
+              initial={{ scale: 0.5 }}
+              animate={{ scale: 1 }}
+              exit={{ scale: 0.5 }}
+              transition={{ duration: 0.3 }}
+              className="max-w-[90%] max-h-[90%] rounded-lg shadow-lg border-2 border-white pointer-events-none"
+            />
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setZoomedImage(null);
+              }}
+              className="absolute top-5 right-5 text-white text-3xl font-bold"
+            >
+              ✕
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };

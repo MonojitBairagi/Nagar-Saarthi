@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import placeHolder from "../assets/placeholder.jpg";
-import closeIcon from "../assets/close-square.png";
 import keyIcon from "../assets/key.png";
 import { useDispatch, useSelector } from "react-redux";
 import { addNewAdmin } from "../store/slices/userSlice";
@@ -10,24 +9,25 @@ const AddNewAdmin = () => {
   const dispatch = useDispatch();
   const { loading } = useSelector((state) => state.user);
 
+  // Form states
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [avatar, setAvatar] = useState("");
   const [avatarPreview, setAvatarPreview] = useState("");
 
+  // Handle avatar image selection
   const handleImageChange = (e) => {
     const file = e.target.files[0];
     if (file) {
       const reader = new FileReader();
-      reader.onload = () => {
-        setAvatarPreview(reader.result);
-      };
+      reader.onload = () => setAvatarPreview(reader.result);
       reader.readAsDataURL(file);
       setAvatar(file);
     }
   };
 
+  // Handle form submission
   const handleAddNewAdmin = (e) => {
     e.preventDefault();
     const formData = new FormData();
@@ -61,13 +61,13 @@ const AddNewAdmin = () => {
 
         {/* Form */}
         <form onSubmit={handleAddNewAdmin} className="space-y-4">
-          {/* Avatar */}
+          {/* Avatar upload */}
           <div className="flex justify-center">
             <label htmlFor="avatarInput" className="cursor-pointer">
               <div className="avatar">
                 <div className="w-24 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
                   <img
-                    src={avatarPreview ? avatarPreview : placeHolder}
+                    src={avatarPreview || placeHolder}
                     alt="avatar"
                     className="object-cover"
                   />
@@ -128,7 +128,7 @@ const AddNewAdmin = () => {
             />
           </div>
 
-          {/* Buttons */}
+          {/* Action buttons */}
           <div className="modal-action justify-end">
             <button
               type="button"

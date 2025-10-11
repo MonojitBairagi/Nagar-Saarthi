@@ -20,7 +20,8 @@ const ResetPassword = () => {
     const formData = new FormData();
     formData.append("password", password);
     formData.append("confirmPassword", confirmPassword);
-    dispatch(resetPassword(formData, token));
+    // dispatch(resetPassword(formData, token));
+    dispatch(resetPassword({ password, confirmPassword }, token));
   };
 
   useEffect(() => {

@@ -8,10 +8,12 @@ const Header = () => {
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
 
+  // State for live clock and date
   const [currentTime, setCurrentTime] = useState("");
   const [currentDate, setCurrentDate] = useState("");
 
   useEffect(() => {
+    // Update time and date every second
     const updateDateTime = () => {
       const now = new Date();
 
@@ -26,12 +28,13 @@ const Header = () => {
 
     updateDateTime();
     const intervalId = setInterval(updateDateTime, 1000);
-    return () => clearInterval(intervalId);
+
+    return () => clearInterval(intervalId); // Cleanup interval on unmount
   }, []);
 
   return (
     <header className="absolute top-0 bg-base-100 w-full py-4 px-6 left-0 shadow-md flex justify-between items-center z-50">
-      {/* LEFT SIDE */}
+      {/* LEFT SIDE: User Info */}
       <div className="flex items-center gap-2">
         <img src={userIcon} alt="userIcon" className="w-6 h-6" />
         <div className="flex flex-col text-base-content">
@@ -44,9 +47,9 @@ const Header = () => {
         </div>
       </div>
 
-      {/* RIGHT SIDE */}
+      {/* RIGHT SIDE: Time, Date & Settings */}
       <div className="flex items-center gap-4">
-        {/* Date & Time */}
+        {/* Date & Time Display */}
         <div className="flex flex-col text-right text-sm md:text-base font-medium text-primary">
           <span className="font-bold">{currentTime}</span>
           <span className="text-base-content/80">{currentDate}</span>
@@ -55,7 +58,7 @@ const Header = () => {
         {/* Divider */}
         <div className="divider divider-horizontal h-6"></div>
 
-        {/* Settings */}
+        {/* Settings Button */}
         <button
           className="btn btn-ghost btn-circle"
           onClick={() => dispatch(toggleSettingPopup())}

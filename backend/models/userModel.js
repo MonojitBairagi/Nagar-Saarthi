@@ -47,7 +47,7 @@ const userSchema = new mongoose.Schema({
     },
 ],
 
-    avtar:{
+    avatar:{
         public_id:String,
         url:String,
     },

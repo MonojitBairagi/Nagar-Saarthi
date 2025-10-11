@@ -248,7 +248,8 @@ export const getUser = () => async (dispatch) => {
 export const updatePassword = (data) => async (dispatch) => {
   dispatch(authSlice.actions.updatePasswordRequest());
   try {
-    const response = await axios.put(`${API_BASE}/api/v1/auth/password/update`, data); // Adjust URL as needed
+    const response = await axios.put(`${API_BASE}/api/v1/auth/password/update`, data, {withCredentials: true}); // Adjust URL as needed
+
     dispatch(authSlice.actions.updatePasswordSuccess(response.data));
   } catch (error) {
     dispatch(authSlice.actions.updatePasswordFailure(error.response?.data || error.message));

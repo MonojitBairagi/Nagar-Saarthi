@@ -1,4 +1,3 @@
-
 import nodemailer from "nodemailer";
 import dotenv from "dotenv";
 
@@ -18,7 +17,7 @@ export const sendEmail = async ({ email, subject, message }) => {
     });
 
     const mailOptions = {
-      from: `"NagarSathi" <${process.env.SMTP_MAIL}>`,
+      from: `"NagarSaarthi" <${process.env.SMTP_MAIL}>`,
       to: email,
       subject,
       html: message,

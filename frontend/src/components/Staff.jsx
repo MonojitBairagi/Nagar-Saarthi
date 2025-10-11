@@ -5,6 +5,7 @@ import Header from "../layout/Header";
 const Staff = () => {
   const { users } = useSelector((state) => state.user);
 
+  // Format timestamp into DD-MM-YYYY HH:MM:SS
   const formatDate = (timeStamp) => {
     const date = new Date(timeStamp);
     const formattedDate = `${String(date.getDate()).padStart(2, "0")}-${String(
@@ -16,13 +17,14 @@ const Staff = () => {
     return `${formattedDate} ${formattedTime}`;
   };
 
+  // Filter only staff users
   const staffUsers = users ? users.filter((u) => u.role === "Staff") : [];
 
   return (
     <main className="relative flex-1 p-6 pt-28 bg-base-200 min-h-screen text-base-content">
       <Header />
 
-      {/* Header */}
+      {/* Page header */}
       <header className="flex flex-col gap-3 md:flex-row md:justify-between md:items-center">
         <h2 className="text-2xl font-semibold">Registered Staff</h2>
       </header>

@@ -1,22 +1,24 @@
 import React, { useState, useEffect } from "react";
 import logo from "../assets/logo.png";
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
 import { resetAuthSlice, register } from "../store/slices/authSlice.js";
 import { toast } from "react-toastify";
 
 const Register = () => {
+  // Form state
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   const dispatch = useDispatch();
+  const navigateTo = useNavigate();
+
   const { loading, error, message, isAuthenticated } = useSelector(
     (state) => state.auth
   );
-  const navigateTo = useNavigate();
 
+  // Handle registration form submission
   const handleRegister = (e) => {
     e.preventDefault();
     const data = new FormData();
@@ -26,23 +28,23 @@ const Register = () => {
     dispatch(register(data));
   };
 
+  // Handle side effects: redirect on success, show error toast
   useEffect(() => {
     if (message) {
-      navigateTo(`/otp-verififcation/${email}`);
+      navigateTo(`/otp-verififcation/${email}`); // Navigate to OTP verification
     }
     if (error) {
       toast.error(error);
-      dispatch(resetAuthSlice());
+      dispatch(resetAuthSlice()); // Reset slice after error
     }
   }, [dispatch, error, loading, message, navigateTo, email]);
 
-  if (isAuthenticated) {
-    return <Navigate to={"/"} />;
-  }
+  // Redirect if already authenticated
+  if (isAuthenticated) return <Navigate to={"/"} />;
 
   return (
     <div className="flex min-h-screen">
-      {/* LEFT PANEL */}
+      {/* LEFT PANEL: Info / Sign-in prompt */}
       <div className="hidden md:flex flex-col justify-center items-center w-1/2 bg-base-300 text-center p-8">
         <img src={logo} alt="logo" className="mb-12 h-64 w-64" />
         <h2 className="text-2xl font-bold text-primary">Already have an account?</h2>
@@ -54,7 +56,7 @@ const Register = () => {
         </Link>
       </div>
 
-      {/* RIGHT PANEL (Form) */}
+      {/* RIGHT PANEL: Registration Form */}
       <div className="flex flex-col justify-center items-center w-full md:w-1/2 bg-base-200 p-8">
         <div className="card w-full max-w-md bg-base-100 shadow-xl p-6">
           <div className="flex justify-center mb-6">

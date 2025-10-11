@@ -5,6 +5,7 @@ import {User} from "../models/userModel.js"
 
 export const isAuthenticated = catchAsyncErrors(async(req,res,next)=>{
     const {token}=req.cookies;
+    console.log(token,"-----------------> aya");
     console.log(req.cookies)
     if(!token){
         return next(new ErrorHandler("User is not Authenticated.",401)) // Use 401 Unauthorized

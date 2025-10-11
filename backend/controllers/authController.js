@@ -189,58 +189,19 @@ export const forgotPassword = catchAsyncErrors(async(req,res,next)=>{
     }
 })
 
-export const resetPassword = catchAsyncErrors(async (req, res, next) => {
-    const resetPasswordToken = crypto
-        .createHash("sha256")
-        .update(req.params.token)
-        .digest("hex");
-
-    const user = await User.findOne({
-        resetPasswordToken,
-        resetPasswordExpire: { $gt: Date.now() },
-    });
-
-    if (!user) {
-        return next(
-            new ErrorHandler(
-                "Reset password token is invalid or has been expired.",
-                400
-            )
-        );
-    }
-
-    if (req.body.password != req.body.confirmPassword) {
-        return next(
-            new ErrorHandler(
-                "Password & confirm password do not match.",
-                400
-            )
-        );
-    }
-
-    if (
-        req.body.password.length < 8 ||
-        req.body.password.length > 16 ||
-        req.body.confirmPassword.length < 8 ||
-        req.body.confirmPassword.length > 16
-    ) {
-        return next(
-            new ErrorHandler(
-                "Password must be between 8 and 16 characters.",
-                400
-            )
-        );
-    }
-
-    const hashedPassword = await bcrypt.hash(req.body.password, 10);
-    user.password = hashedPassword;
-    user.resetPasswordToken = undefined;
-    user.resetPasswordExpire = undefined;
-
-    await user.save();
-
-    sendToken(user, 200, "Password reset successfully.", res);
-});
+export const resetPassword = (passwords, token) => async (dispatch) => {
+  dispatch(resetPasswordRequest());
+  try {
+    const res = await axios.put(
+      `${API_BASE}/api/v1/auth/password/reset/${token}`,
+      passwords, // send JSON directly
+      { withCredentials: true }
+    );
+    dispatch(resetPasswordSuccess(res.data));
+  } catch (error) {
+    dispatch(resetPasswordFailed(error.response?.data?.message || "Reset failed"));
+  }
+};
 
 
 export const updatePassword = catchAsyncErrors(async (req, res, next) => {

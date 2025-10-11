@@ -10,11 +10,13 @@ const ForgotPassword = () => {
   const dispatch = useDispatch();
   const { loading, error, message, isAuthenticated } = useSelector((state) => state.auth);
 
+  // Handle form submission
   const handleForgotPassword = (e) => {
     e.preventDefault();
     dispatch(forgotPassword(email));
   };
 
+  // Show toast messages for success/error
   useEffect(() => {
     if (message) {
       toast.success(message);
@@ -26,11 +28,12 @@ const ForgotPassword = () => {
     }
   }, [dispatch, error, message]);
 
+  // Redirect if already logged in
   if (isAuthenticated) return <Navigate to="/" />;
 
   return (
     <div className="flex min-h-screen">
-      {/* LEFT SECTION */}
+      {/* LEFT SECTION - branding */}
       <div className="hidden md:flex w-1/2 bg-base-200 text-base-content flex-col items-center justify-center px-8 py-12 transition-all duration-300">
         <img src={logo} alt="logo" className="mb-12 h-64 w-64 object-contain" />
         <h3 className="text-lg text-center max-w-md leading-8 font-medium">
@@ -38,8 +41,9 @@ const ForgotPassword = () => {
         </h3>
       </div>
 
-      {/* RIGHT SECTION */}
+      {/* RIGHT SECTION - form */}
       <div className="flex flex-col justify-center items-center w-full md:w-1/2 bg-base-100 px-6 py-12 relative transition-all duration-300">
+        {/* Back to login link */}
         <Link
           to="/login"
           className="absolute top-6 left-6 text-primary hover:underline text-sm font-medium"
@@ -48,10 +52,12 @@ const ForgotPassword = () => {
         </Link>
 
         <div className="w-full max-w-md bg-base-100 rounded-2xl shadow-xl p-8 border border-base-300">
+          {/* Logo */}
           <div className="flex justify-center mb-6">
             <img src={logo} alt="logo" className="h-40 w-40 object-contain" />
           </div>
 
+          {/* Form heading */}
           <h2 className="text-2xl font-bold text-center text-primary">
             Forgot Password
           </h2>
@@ -59,6 +65,7 @@ const ForgotPassword = () => {
             Please enter your email to receive a reset link.
           </p>
 
+          {/* Forgot password form */}
           <form onSubmit={handleForgotPassword}>
             <div className="form-control w-full mb-4">
               <label className="label">

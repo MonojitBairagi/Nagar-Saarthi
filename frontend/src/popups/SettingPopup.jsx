@@ -31,11 +31,9 @@ const SettingPopup = () => {
         {/* Header */}
         <div className="flex items-center gap-3 mb-4">
           <div className="avatar">
-            <div className="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center">
-              ⚙️
-            </div>
+            
           </div>
-          <h3 className="text-2xl font-bold text-primary">Change Credentials</h3>
+          <h3 className="text-2xl font-bold text-primary">⚙️ Change Credentials</h3>
         </div>
 
         {/* Form */}

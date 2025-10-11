@@ -11,62 +11,71 @@ import { toast } from "react-toastify";
 
 const MyAssignedTickets = () => {
   const dispatch = useDispatch();
-
-  const { completeTicketPopup, readTicketPopup } = useSelector(state => state.popup);
+  const { completeTicketPopup, readTicketPopup } = useSelector((state) => state.popup);
   const { tickets } = useSelector((state) => state.ticket);
   const { userAssignedTickets } = useSelector((state) => state.assign);
 
-  const [readTicket, setReadTicket] = useState({});
-  const [assignedTicketId, setAssignedTicketId] = useState("");
-  const [email, setEmail] = useState("");
-  const [filter, setFilter] = useState("completed");
+  const [readTicket, setReadTicket] = useState({}); // ticket data for read popup
+  const [assignedTicketId, setAssignedTicketId] = useState(""); // for complete popup
+  const [email, setEmail] = useState(""); // for complete popup
+  const [filter, setFilter] = useState("completed"); // completed / nonCompleted tickets
 
-  const handleCompleteTicket = async (ticketId) => {
-    try {
-      await dispatch(updateTicketStatus({ ticketId, status: "RESOLVED" }));
-      const updatedTickets = userAssignedTickets.map((ticket) =>
-        ticket._id === ticketId ? { ...ticket, status: "RESOLVED" } : ticket
-      );
-      dispatch({ type: "assign/setUserAssignedTickets", payload: updatedTickets });
-      toast.success("Ticket marked as completed!");
-    } catch {
-      toast.error("Failed to complete ticket");
-    }
-  };
-
+  // Open Read Ticket Popup
   const openReadPopup = (id) => {
     const ticket = tickets.find((ticket) => ticket._id === id);
     setReadTicket(ticket);
     dispatch(toggleReadTicketPopup());
   };
 
+  // Open Complete Ticket Popup
   const openCompleteTicketPopup = (ticketId, email) => {
     setAssignedTicketId(ticketId);
     setEmail(email);
     dispatch(toggleCompleteTicketPopup());
   };
 
+  // Fetch user's assigned tickets on component mount
   useEffect(() => {
     dispatch(fetchUserAssignedTickets());
   }, [dispatch]);
 
+  // Mark ticket as completed
+  const handleMarkAsCompleted = (ticketId) => {
+    dispatch(updateTicketStatus({ ticketId, status: "RESOLVED" }))
+      .then(() => {
+        toast.success("Ticket marked as completed!");
+      })
+      .catch(() => toast.error("Failed to mark ticket as completed"));
+  };
+
+  // Format date for display
   const formatDate = (timeStamp) => new Date(timeStamp).toLocaleString();
 
-  const completedTickets = userAssignedTickets?.filter((ticket) => ticket.completed === true);
-  const nonCompletedTickets = userAssignedTickets?.filter((ticket) => ticket.completed !== true);
+  // Filter and sort tickets
+  const completedTickets = userAssignedTickets
+    ?.filter((ticket) => ticket.completed === true)
+    .sort((a, b) => new Date(a.addedDate) - new Date(b.addedDate));
+
+  const nonCompletedTickets = userAssignedTickets
+    ?.filter((ticket) => ticket.completed !== true)
+    .sort((a, b) => new Date(a.addedDate) - new Date(b.addedDate));
+
   const ticketsToDisplay = filter === "completed" ? completedTickets : nonCompletedTickets;
+
+  // Check if ticket is overdue
+  const isOverdue = (dueDate) => new Date(dueDate) < new Date();
 
   return (
     <>
       <main className="relative flex-1 p-6 pt-28 bg-base-200 text-base-content min-h-screen">
         <Header />
 
-        {/* Header */}
+        {/* Page header */}
         <header className="flex flex-col gap-3 md:flex-row md:justify-between md:items-center">
           <h2 className="text-2xl font-semibold">My Tickets</h2>
         </header>
 
-        {/* Filter Buttons */}
+        {/* Filter buttons */}
         <div className="flex flex-col sm:flex-row gap-3 mt-4">
           <button
             className={`btn btn-outline sm:btn-wide ${filter === "completed" ? "btn-primary" : ""}`}
@@ -93,6 +102,7 @@ const MyAssignedTickets = () => {
                   <th>Date & Time</th>
                   <th>Due Date</th>
                   <th>Completed</th>
+                  {filter === "nonCompleted" && <th>Update Status</th>}
                   <th>View</th>
                 </tr>
               </thead>
@@ -100,13 +110,35 @@ const MyAssignedTickets = () => {
                 {ticketsToDisplay.map((ticket, index) => (
                   <tr
                     key={index}
-                    className="hover:bg-base-200 transition-colors"
+                    className={`hover:bg-base-200 transition-colors ${
+                      filter === "nonCompleted" && isOverdue(ticket.dueDate) ? "bg-red-200" : ""
+                    }`} // Highlight overdue tickets
                   >
                     <th>{index + 1}</th>
                     <td>{ticket.ticketIssue}</td>
                     <td>{formatDate(ticket.assignedDate)}</td>
                     <td>{formatDate(ticket.dueDate)}</td>
                     <td>{ticket.completed ? "Yes" : "No"}</td>
+
+                    {/* Mark as completed button for non-completed tickets */}
+                    {filter === "nonCompleted" && (
+                      <td>
+                        <button
+                          onClick={(e) => {
+                            handleMarkAsCompleted(ticket.ticketId);
+                            e.target.innerText = "Under Verification"; // immediate UI update
+                            e.target.classList.remove("bg-green-600", "hover:bg-green-700");
+                            e.target.classList.add("bg-green-800", "cursor-not-allowed");
+                            e.target.disabled = true;
+                          }}
+                          className="px-3 py-1 bg-green-600 text-white rounded-lg hover:bg-green-700 transition"
+                        >
+                          Mark as Completed
+                        </button>
+                      </td>
+                    )}
+
+                    {/* View ticket popup */}
                     <td>
                       <BookA
                         onClick={() => openReadPopup(ticket.ticketId)}
@@ -127,6 +159,7 @@ const MyAssignedTickets = () => {
         )}
       </main>
 
+      {/* Popups */}
       {readTicketPopup && <ReadTicketPopup ticket={readTicket} />}
       {completeTicketPopup && <CompleteTicketPopup ticketId={assignedTicketId} email={email} />}
     </>

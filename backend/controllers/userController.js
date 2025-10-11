@@ -1,6 +1,8 @@
 import { catchAsyncErrors } from "../middlewares/catchAsyncErrors.js";
 import ErrorHandler from "../middlewares/errorMiddleware.js";
 import { User } from "../models/userModel.js";
+import bcrypt from 'bcrypt'
+import cloudinary from "../config/cloudinary.js"
 
 export const getAllUsers = catchAsyncErrors(async (req, res, next) => {
   const users = await User.find({accountVerified:true});

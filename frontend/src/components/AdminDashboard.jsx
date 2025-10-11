@@ -19,6 +19,7 @@ import logo from "../assets/logo.png";
 import { useSelector } from "react-redux";
 import Header from "../layout/Header";
 
+// Register chart.js components
 ChartJS.register(
   CategoryScale,
   LinearScale,
@@ -32,11 +33,13 @@ ChartJS.register(
 );
 
 const AdminDashboard = () => {
+  // Get authenticated user and all relevant data from Redux store
   const { user } = useSelector((state) => state.auth);
   const { users } = useSelector((state) => state.user);
   const { tickets } = useSelector((state) => state.ticket);
   const { allAssignedTickets } = useSelector((state) => state.assign);
 
+  // State to hold aggregated statistics
   const [totalUsers, setTotalUsers] = useState(0);
   const [totalAdmins, setTotalAdmins] = useState(0);
   const [totalTickets, setTotalTickets] = useState(
@@ -45,6 +48,7 @@ const AdminDashboard = () => {
   const [totalAssignedTickets, setTotalAssignedTickets] = useState(0);
   const [totalCompletedTickets, setTotalCompletedTickets] = useState(0);
 
+  // Calculate stats whenever users or assigned tickets update
   useEffect(() => {
     setTotalUsers(users.filter((u) => u.role === "User").length);
     setTotalAdmins(users.filter((u) => u.role === "Admin").length);
@@ -56,14 +60,15 @@ const AdminDashboard = () => {
     );
   }, [users, allAssignedTickets]);
 
+  // Pie chart data
   const data = {
     labels: ["Assigned Tickets", "Completed Tickets"],
     datasets: [
       {
         data: [totalAssignedTickets, totalCompletedTickets],
         backgroundColor: [
-          "rgba(59, 130, 246, 0.8)", // DaisyUI primary gradient
-          "rgba(16, 185, 129, 0.8)", // DaisyUI secondary gradient
+          "rgba(59, 130, 246, 0.8)", // Assigned tickets
+          "rgba(16, 185, 129, 0.8)", // Completed tickets
         ],
         borderColor: [
           "rgba(59, 130, 246, 1)",
@@ -75,6 +80,7 @@ const AdminDashboard = () => {
     ],
   };
 
+  // Pie chart options
   const options = {
     plugins: {
       legend: {
@@ -92,6 +98,7 @@ const AdminDashboard = () => {
         },
       },
     },
+    cutout: "40%",
   };
 
   return (
@@ -131,7 +138,7 @@ const AdminDashboard = () => {
               className="w-40 h-40 rounded-lg shadow-lg animate-pulse"
             />
             <p className="text-center font-bold text-primary text-lg mt-4">
-              Nagar Sathi Admin Dashboard
+              Nagar Saarthi Admin Dashboard
             </p>
           </div>
         </div>
@@ -141,6 +148,7 @@ const AdminDashboard = () => {
           {/* Stats Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="stats shadow-lg bg-base-100 border border-base-300 rounded-2xl glass">
+              {/* Total Users */}
               <div className="stat">
                 <div className="stat-figure text-primary">
                   <img src={usersIcon} alt="users" className="w-10 h-10" />
@@ -154,6 +162,7 @@ const AdminDashboard = () => {
                 <div className="stat-desc">User Base</div>
               </div>
 
+              {/* Total Tickets */}
               <div className="stat">
                 <div className="stat-figure text-secondary">
                   <img src={bookIcon} alt="tickets" className="w-10 h-10" />
@@ -167,6 +176,7 @@ const AdminDashboard = () => {
                 <div className="stat-desc">Total Ticket Count</div>
               </div>
 
+              {/* Total Admins */}
               <div className="stat">
                 <div className="stat-figure text-accent">
                   <img src={adminIcon} alt="admins" className="w-10 h-10" />
@@ -199,10 +209,10 @@ const AdminDashboard = () => {
             <h2 className="text-center text-primary text-2xl">
               ✨🏙️ As the Rig Veda proclaims — “संगच्छध्वं संवदध्वं” —
               Let us walk together, speak together, and act with one mind.
-              💬🤝 Nagar Sathi is your companion in building a harmonious city.
+              💬🤝 Nagar Saarthi is your companion in building a harmonious city.
               🌸🌿
             </h2>
-            <p className="text-right text-sm mt-4">~ NagarSathi Team</p>
+            <p className="text-right text-sm mt-4">~ NagarSaarthi Team</p>
           </div>
         </div>
       </div>

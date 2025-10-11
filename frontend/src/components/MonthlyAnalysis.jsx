@@ -2,10 +2,11 @@ import React, { useState } from "react";
 import axios from "axios";
 
 export default function MonthlyAnalysis() {
-  const [month, setMonth] = useState(new Date().getMonth() + 1);
-  const [year, setYear] = useState(new Date().getFullYear());
-  const [data, setData] = useState([]);
+  const [month, setMonth] = useState(new Date().getMonth() + 1); // current month
+  const [year, setYear] = useState(new Date().getFullYear()); // current year
+  const [data, setData] = useState([]); // fetched analysis data
 
+  // Fetch monthly complaint analysis from backend
   const fetchData = async () => {
     try {
       const res = await axios.get(`/api/v1/analysis/monthly-data`, {
@@ -17,6 +18,7 @@ export default function MonthlyAnalysis() {
     }
   };
 
+  // Open PDF of the monthly analysis in new tab
   const downloadPDF = () => {
     window.open(
       `/api/v1/analysis/download-pdf?month=${month}&year=${year}`,
@@ -31,7 +33,7 @@ export default function MonthlyAnalysis() {
         Monthly Complaint Analysis
       </h2>
 
-      {/* Controls */}
+      {/* Controls: Month & Year selection, action buttons */}
       <div className="flex flex-col md:flex-row items-center justify-center gap-4 mb-6">
         <div className="form-control">
           <label className="label">
@@ -72,7 +74,7 @@ export default function MonthlyAnalysis() {
         </div>
       </div>
 
-      {/* Table */}
+      {/* Table displaying complaint statistics per locality */}
       <div className="overflow-x-auto">
         <table className="table table-zebra w-full bg-base-100">
           <thead className="bg-primary text-primary-content">

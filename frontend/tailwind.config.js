@@ -11,6 +11,6 @@ module.exports = {
   },
   plugins: [daisyui],
   daisyui: {
-    themes: ["light", "dark", "cupcake"], // or "all"
+    themes: "all", // or "all"
   },
 };

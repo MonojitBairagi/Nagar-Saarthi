@@ -12,11 +12,14 @@ import Header from "../layout/Header";
 const Catalog = () => {
   const dispatch = useDispatch();
 
+  // Get popup state and assigned tickets from Redux store
   const { completeTicketPopup } = useSelector(state => state.popup);
   const { loading, error, allAssignedTickets, message } = useSelector(state => state.assign);
 
+  // Local state to track which filter is active
   const [filter, setFilter] = useState("assigned");
 
+  // Helper function to format date and time for table display
   const formatDateAndTime = (timeStamp) => {
     const date = new Date(timeStamp);
     const formattedDate = `${String(date.getDate()).padStart(2, "0")}-${String(date.getMonth() + 1).padStart(2, "0")}-${date.getFullYear()}`;
@@ -24,6 +27,7 @@ const Catalog = () => {
     return `${formattedDate} ${formattedTime}`;
   };
 
+  // Helper function to format date only
   const formatDate = (timeStamp) => {
     const date = new Date(timeStamp);
     return `${String(date.getDate()).padStart(2, "0")}-${String(date.getMonth() + 1).padStart(2, "0")}-${date.getFullYear()}`;
@@ -31,6 +35,7 @@ const Catalog = () => {
 
   const currentDate = new Date();
 
+  // Filter tickets based on due date
   const assignedTickets = allAssignedTickets?.filter((ticket) => {
     const dueDate = new Date(ticket.dueDate);
     return dueDate > currentDate;
@@ -43,15 +48,18 @@ const Catalog = () => {
 
   const ticketsToDisplay = filter === "assigned" ? assignedTickets : overdueTickets;
 
+  // State to track email and ticket ID for popup
   const [email, setEmail] = useState("");
   const [assignedTicketId, setAssignedTicketId] = useState("");
 
+  // Open the complete ticket popup and set required data
   const openCompleteTicketPopup = (ticketId, email) => {
     setAssignedTicketId(ticketId);
     setEmail(email);
     dispatch(toggleCompleteTicketPopup());
   };
 
+  // Handle toast messages and reset slices when API calls complete
   useEffect(() => {
     if (message) {
       toast.success(message);

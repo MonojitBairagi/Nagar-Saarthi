@@ -44,7 +44,8 @@ const App = () => {
       <Route path="/sidebar" element={<SideBar/>}/>
       <Route path="/login/success" element={<LoginSuccess />} />
     </Routes>
-    <ToastContainer theme="dark"/>
+    <ToastContainer theme={theme === "dark" ? "dark" : "light"} />
+
 
   </Router>
 

@@ -109,22 +109,44 @@ export const fetchAllAssignedTickets = () => async (dispatch) => {
     });
 };
 
-export const recordAssignTicket =({email, ticketId})=>async(dispatch)=>{
-    dispatch(assignSlice.actions.recordTicketRequest());
-    await axios.post(`${API_BASE}/api/v1/assign/record-assign-ticket/${ticketId}`,
-        {email},{
-            withCredentials:true,
-            headers: {
-                "Content-Type": "application/json",
-            },
-        }
-    ).then(res=>{
-        dispatch(assignSlice.actions.recordTicketSuccess(res.data.message));
-        dispatch(toggleRecordTicketPopup());
-    }).catch(err=>{
-        dispatch(assignSlice.actions.recordTicketFailed(err.response.data.message));
-    });
+// export const recordAssignTicket =({email, ticketId})=>async(dispatch)=>{
+//     dispatch(assignSlice.actions.recordTicketRequest());
+//     await axios.post(`${API_BASE}/api/v1/assign/record-assign-ticket/${ticketId}`,
+//         {email},{
+//             withCredentials:true,
+//             headers: {
+//                 "Content-Type": "application/json",
+//             },
+//         }
+//     ).then(res=>{
+//         dispatch(assignSlice.actions.recordTicketSuccess(res.data.message));
+//         dispatch(toggleRecordTicketPopup());
+//     }).catch(err=>{
+//         dispatch(assignSlice.actions.recordTicketFailed(err.response.data.message));
+//     });
+// };
+
+
+
+export const recordAssignTicket = ({ email, ticketId }) => async (dispatch) => {
+  dispatch(assignSlice.actions.recordTicketRequest());
+  try {
+    const res = await axios.post(
+      `${API_BASE}/api/v1/assign/record-assign-ticket/${ticketId}`,
+      { email },
+      { withCredentials: true, headers: { "Content-Type": "application/json" } }
+    );
+    dispatch(assignSlice.actions.recordTicketSuccess(res.data.message));
+    // ❌ DO NOT toggle popup here
+  } catch (err) {
+    dispatch(
+      assignSlice.actions.recordTicketFailed(
+        err.response?.data?.message || "Failed to assign ticket"
+      )
+    );
+  }
 };
+
 
 export const completeTicket = ({ email, ticketId }) => async(dispatch) => {
     dispatch(assignSlice.actions.completeTicketRequest());

@@ -107,6 +107,7 @@ const AddTicketPopup = () => {
             </label>
             <input
               type="file"
+              name="image"
               accept="image/*"
               onChange={(e) => setImage(e.target.files[0])}
               className="file-input file-input-bordered w-full"

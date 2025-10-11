@@ -24,7 +24,7 @@ const ticketSchema = new mongoose.Schema({
   },
   status:{
     type: String,
-    enum: ["OPEN", "IN PROGRESS", "RESOLVED"],
+    enum: ["OPEN", "IN PROGRESS", "PENDING_VERIFICATION", "RESOLVED"],
     default: "OPEN",
   },
   createdBy: {
@@ -37,6 +37,11 @@ const ticketSchema = new mongoose.Schema({
     ref: "User", // reference to a staff member (optional at creation)
     default: null,
   },
+  markedByStaff: {
+  type: mongoose.Schema.Types.ObjectId,
+  ref: "User",
+  default: null,
+},
 },
   {
     timestamps:true,

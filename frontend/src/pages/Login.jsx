@@ -14,6 +14,7 @@ const Login = () => {
     (state) => state.auth
   );
 
+  // Handle form submission for login
   const handleLogin = (e) => {
     e.preventDefault();
     const data = new FormData();
@@ -22,6 +23,7 @@ const Login = () => {
     dispatch(login(data));
   };
 
+  // Redirect to backend Google OAuth login
   const handleGoogleLogin = async () => {
     try {
       window.location.href = `${import.meta.env.VITE_BACKEND_URL}/api/v1/auth/google`;
@@ -31,6 +33,7 @@ const Login = () => {
     }
   };
 
+  // Handle toast notifications for messages or errors
   useEffect(() => {
     if (message) {
       toast.success(message);
@@ -42,11 +45,12 @@ const Login = () => {
     }
   }, [dispatch, message, error]);
 
+  // Redirect if already logged in
   if (isAuthenticated) return <Navigate to="/" />;
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-base-200 text-base-content transition-all duration-300">
-      {/* LEFT SECTION */}
+      {/* LEFT SECTION: Login Form */}
       <div className="w-full md:w-1/2 bg-base-100 flex items-center justify-center p-6">
         <div className="w-full max-w-md bg-base-100 p-10 rounded-2xl shadow-xl border border-base-300">
           <div className="flex flex-col items-center mb-8">
@@ -55,6 +59,7 @@ const Login = () => {
             <p className="text-sm opacity-80">Login to your account</p>
           </div>
 
+          {/* Login Form */}
           <form onSubmit={handleLogin} className="space-y-5">
             <div className="form-control">
               <label className="label">
@@ -101,7 +106,7 @@ const Login = () => {
             </button>
           </form>
 
-          {/* Google Login Button */}
+          {/* Google Login */}
           <div className="divider">OR</div>
           <button
             onClick={handleGoogleLogin}
@@ -115,6 +120,7 @@ const Login = () => {
             Sign in with Google
           </button>
 
+          {/* Register Link */}
           <p className="text-center text-sm mt-4">
             New here?{" "}
             <Link
@@ -127,11 +133,13 @@ const Login = () => {
         </div>
       </div>
 
-      {/* RIGHT SECTION */}
+      {/* RIGHT SECTION: Logo + Slogan */}
       <div className="hidden md:flex w-1/2 bg-base-300 items-center justify-center px-8 transition-all duration-300">
         <div className="text-center max-w-sm">
-          <img src={logo} alt="Granthamitra" className="mx-auto mb-6 opacity-80 h-[250px] w-[250px]" />
-          <h3 className="text-xl font-semibold text-[#001F3F] mb-2">Empowering Citizens, Enhancing Governance, Enriching Lives</h3>
+          <img src={logo} alt="Nagar Saarthi" className="mx-auto mb-6 opacity-80 h-[250px] w-[250px]" />
+          <h3 className="text-xl font-semibold text-[#001F3F] mb-2">
+            Empowering Citizens, Enhancing Governance, Enriching Lives
+          </h3>
         </div>
       </div>
     </div>

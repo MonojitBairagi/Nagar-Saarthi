@@ -35,6 +35,7 @@ completeDate:{
     type: Date,
     default: null,
     },
+    overdueNotified: { type: Boolean, default: false },
 
 
   
