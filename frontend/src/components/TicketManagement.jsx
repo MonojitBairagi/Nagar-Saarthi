@@ -12,7 +12,7 @@ import {
   resetTicketSlice,
   updateTicketStatus,
 } from "../store/slices/ticketSlice.js";
-import { fetchAllAssignedTickets } from "../store/slices/assignSlice.js";
+import { fetchAllAssignedTickets,  resetAssignSlice} from "../store/slices/assignSlice.js";
 import Header from "../layout/Header";
 import AddTicketPopup from "../popups/AddTicketPopup";
 import ReadTicketPopup from "../popups/ReadTicketPopup";
